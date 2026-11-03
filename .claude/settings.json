@@ -1,0 +1,40 @@
+{
+  "env": {
+    "CLAUDE_CODE_AUTO_COMPACT_WINDOW": "200000",
+    "CLAUDE_AUTOCOMPACT_PCT_OVERRIDE": "75",
+    "CLAUDE_CODE_MCP_TOOL_IDLE_TIMEOUT": "600000"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$LOCALAPPDATA/davinci-resolve-mcp/venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" session"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$LOCALAPPDATA/davinci-resolve-mcp/venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" prompt"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$LOCALAPPDATA/davinci-resolve-mcp/venv/Scripts/python.exe\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/context_guard.py\" stop"
+          }
+        ]
+      }
+    ]
+  }
+}

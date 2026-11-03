@@ -1,0 +1,82 @@
+[
+ {
+  "start": 0,
+  "title": "Build Your Color Grade"
+ },
+ {
+  "start": 32,
+  "title": "Level 1: Fix the Light"
+ },
+ {
+  "start": 88,
+  "title": "Lv 1: Color Space Transform"
+ },
+ {
+  "start": 130,
+  "title": "Lv 1: Tone Compression"
+ },
+ {
+  "start": 183,
+  "title": "Lv 1: White Balance"
+ },
+ {
+  "start": 217,
+  "title": "Lv 1: Contrast with Curves"
+ },
+ {
+  "start": 241,
+  "title": "Lv 1: Middle Gray"
+ },
+ {
+  "start": 268,
+  "title": "Lv 1: Find Middle Gray (Free Version)"
+ },
+ {
+  "start": 296,
+  "title": "Lv 1: Build Contrast"
+ },
+ {
+  "start": 341,
+  "title": "Lv 1: Further Light Adjustments"
+ },
+ {
+  "start": 417,
+  "title": "Level 2: Color Hierarchy"
+ },
+ {
+  "start": 455,
+  "title": "Lv 2: Hue vs Sat"
+ },
+ {
+  "start": 506,
+  "title": "Lv 2: Lum vs Sat"
+ },
+ {
+  "start": 583,
+  "title": "Lv 2: Color Slice"
+ },
+ {
+  "start": 660,
+  "title": "Level 3: Color Toning"
+ },
+ {
+  "start": 729,
+  "title": "Lv 3: Color + Log Wheels"
+ },
+ {
+  "start": 844,
+  "title": "Lv 3: Soft Clip"
+ },
+ {
+  "start": 908,
+  "title": "Level 4: Color Compression"
+ },
+ {
+  "start": 1111,
+  "title": "Bonus Level: Texturing"
+ },
+ {
+  "start": 1175,
+  "title": "Summary"
+ }
+]

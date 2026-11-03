@@ -1,0 +1,577 @@
+00:00:00 If you only rely on LUTs or plugins
+00:00:02 to get your look, you're missing
+00:00:04 most of the process.
+00:00:05 In this video, I'm going to show you
+00:00:07 how to build a high-end
+00:00:09 color grade from scratch.
+00:00:11 No LUTs, no plugins, using only
+00:00:14 native tools in DaVinci Resolve.
+00:00:16 We're going level by level.
+00:00:18 Each stage unlocks a
+00:00:19 new layer of control.
+00:00:21 Light, color, tone, and finally,
+00:00:24 full look development.
+00:00:26 By the end, you won't
+00:00:27 be guessing anymore.
+00:00:28 You'll know exactly why every
+00:00:30 adjustment works.
+00:00:32 So level 1, let's fix the light.
+00:00:36 At this level, we're only focusing
+00:00:38 on one thing –
+00:00:40 light.
+00:00:41 We want the highlights, midtones and
+00:00:43 shadows to sit in the right place,
+00:00:45 so nothing is clipped,
+00:00:47 nothing is crushed,
+00:00:48 and everything feels balanced.
+00:00:51 This is especially important if you
+00:00:53 don't have perfect lighting on set.
+00:00:55 Because here's the thing.
+00:00:57 If your light is off,
+00:00:58 your color will never look right.
+00:01:01 Now watch this,
+00:01:02 by adjusting light alone,
+00:01:04 without touching saturation,
+00:01:06 we can already bring back color.
+00:01:09 And to show this properly,
+00:01:11 I shot this in Hong Kong –
+00:01:13 busy streets, messy lighting,
+00:01:15 constantly changing conditions.
+00:01:17 By the way,
+00:01:18 if you want to practice with this footage,
+00:01:20 just let me know in the comments.
+00:01:23 Let's break this down.
+00:01:25 This shot was filmed in S-Log3,
+00:01:27 so first we normalize it.
+00:01:29 All this step does is convert
+00:01:31 what the camera captured
+00:01:32 into a proper viewing space – Rec.709,
+00:01:36 the standard for web and video.
+00:01:38 That gives us a clean starting point.
+00:01:41 Make sure "Apply Forward OOTF"
+00:01:43 is enabled so the image looks
+00:01:45 natural on screen.
+00:01:47 If you're already shooting Rec.709,
+00:01:49 you can just skip this.
+00:01:52 Since I'm working with log footage,
+00:01:54 I place it into
+00:01:55 DaVinci Wide Gamut first.
+00:01:57 This gives us more room to work
+00:01:59 before bringing it back to Rec.709.
+00:02:02 Now bring up the waveform.
+00:02:04 Turn off "Colorize", because at this level,
+00:02:07 we're only looking
+00:02:08 at luminance.
+00:02:09 This shot is bright,
+00:02:11 harsh, and washed out.
+00:02:13 So what we're gonna do is compress
+00:02:15 the tonal range and
+00:02:16 recover the image.
+00:02:18 Create a node for
+00:02:20 overall light adjustments.
+00:02:21 I'm using the HDR color wheels,
+00:02:24 set to DaVinci Wide Gamut.
+00:02:29 If you're working in Rec.709,
+00:02:31 use the primaries,
+00:02:32 but only adjust the luminance sliders.
+00:02:36 Right now there's too much highlights,
+00:02:38 so I bring it down.
+00:02:40 Lower the lights,
+00:02:43 and lift the shadows slightly.
+00:02:45 These adjustments can
+00:02:47 be subtle or aggressive.
+00:02:48 It depends on the image.
+00:02:50 But the goal is always the same.
+00:02:52 Push the light into
+00:02:54 the right tonal zone.
+00:02:55 Now it looks flat. That's expected.
+00:02:58 We'll fix that in a moment.
+00:03:01 Next issue –
+00:03:03 White Balance.
+00:03:04 There's a slight warm tint,
+00:03:06 so we create a separate node
+00:03:08 for color balance.
+00:03:10 There's an effective and accurate
+00:03:12 method for both
+00:03:13 standard and log workflow.
+00:03:16 Switch your balance node's Gamma to
+00:03:18 Linear and use the
+00:03:20 Gain Wheel for balancing.
+00:03:22 They give you controlled, precise
+00:03:23 adjustments across the entire image.
+00:03:26 Here I'm just pulling it back
+00:03:28 slightly to neutralize the color bias.
+00:03:37 Now, let's bring back contrast,
+00:03:39 but with control.
+00:03:41 Create a new node and
+00:03:43 go to Custom Curves.
+00:03:45 If you're on the Studio version,
+00:03:46 you can switch to
+00:03:47 HDR mode for finer control.
+00:03:50 Select the Y channel only because
+00:03:52 we're still working
+00:03:54 purely in luminance.
+00:03:56 Switch the histogram to Output so
+00:03:57 you can see the
+00:03:58 changes in real time.
+00:04:01 To build contrast properly,
+00:04:03 we need a pivot.
+00:04:05 Think of this as your anchor point –
+00:04:07 the middle gray.
+00:04:08 It is the midpoint
+00:04:09 between black and white,
+00:04:11 and where your camera naturally
+00:04:12 balances exposure.
+00:04:15 In DaVinci Wide Gamut,
+00:04:16 that sits at 0.336.
+00:04:19 In Rec.709, it's 0.435.
+00:04:24 Once you lock that in,
+00:04:25 you shape around it.
+00:04:28 To find it precisely in the free version,
+00:04:31 create a node and disable
+00:04:33 all the other nodes.
+00:04:35 Turn Contrast and
+00:04:36 Saturation down to 0.
+00:04:39 Set the pivot to 0.336.
+00:04:42 Then go to Curves and check the waveform.
+00:04:45 The spike you see,
+00:04:47 that's your pivot.
+00:04:49 Pin it.
+00:04:50 Reset Contrast and Saturation.
+00:04:53 Turn your nodes back on.
+00:04:56 Now we build contrast.
+00:04:58 Enable editable splines.
+00:05:01 Then go to Waveform settings.
+00:05:03 First, switch to Data Level in Scopes.
+00:05:06 Then set soft boundaries for
+00:05:08 reference as it shows on screen.
+00:05:11 These are just guidelines to avoid
+00:05:12 clipping or crushing.
+00:05:15 For this shot,
+00:05:16 I bring the highlights down.
+00:05:18 Lift the shadows.
+00:05:19 And shape the curve around
+00:05:21 the pivot to control the midtones.
+00:05:24 And now, the image has depth again.
+00:05:28 And the true color
+00:05:29 starts to come through.
+00:05:30 At this point,
+00:05:31 we haven't even touched color.
+00:05:33 But the image already looks better.
+00:05:35 That's the power of
+00:05:36 fixing lights properly first.
+00:05:41 Now let's take it further because
+00:05:42 even with correct exposure,
+00:05:45 uneven light distribution can still
+00:05:47 distract from your subject.
+00:05:49 So we fix this in two steps.
+00:05:52 First – Corrective Light Rebalance.
+00:05:55 Create a node before HDR.
+00:05:58 Go to Window.
+00:05:59 Use a gradient mask to
+00:06:01 reduce the brighter side.
+00:06:03 Then adjust only luminance in Gamma.
+00:06:08 Now the image feels more even.
+00:06:12 Second – Light Shaping.
+00:06:14 Now we guide attention.
+00:06:16 Create two layer nodes after Curves.
+00:06:19 In the lower node, select the
+00:06:21 subject and lift it slightly.
+00:06:24 In the upper node, do the opposite
+00:06:26 and darken the surrounding slightly.
+00:06:30 Now compare before and after.
+00:06:32 It's not perfect,
+00:06:33 but the focus is much clearer.
+00:06:37 So at Level 1,
+00:06:38 we're not adding style,
+00:06:40 we're building a solid foundation.
+00:06:42 And if you're not chasing
+00:06:43 a stylized look,
+00:06:45  this alone is often all you need.
+00:06:49 But if you want your image to really
+00:06:50 stand out, now we move on to color.
+00:06:57 Most people think color grading is
+00:06:59 about adding more color
+00:07:00 and boosting saturation.
+00:07:02 But at a higher level, it's about
+00:07:04 restraint and control.
+00:07:06 Now that we've built a solid tonal
+00:07:08 foundation in Level 1,
+00:07:10 we move on to chroma.
+00:07:12 At this level, we're not just
+00:07:13 adjusting colors, we're fine-tuning
+00:07:16 the relationship between them.
+00:07:18 Take a look at this image.
+00:07:20 Technically, it looks fine.
+00:07:22 If you check the waveform,
+00:07:23 nothing is clipped,
+00:07:24 nothing is crushed,
+00:07:26 the light is balanced.
+00:07:27 But if you look at vectorscope,
+00:07:29 the colors are all over the place.
+00:07:32 There's no hierarchy.
+00:07:33 So let's fix that.
+00:07:35 Create a node after your Curves or
+00:07:37 any targeted masking.
+00:07:39 Go to Hue vs. Saturation.
+00:07:42 First, green.
+00:07:44 In this scene, green is not the priority,
+00:07:47 so I click on the leaves
+00:07:48 and gently reduce
+00:07:50 the saturation.
+00:07:51 Not too much.
+00:07:52 We still want it to read as green.
+00:07:55 Most people would boost everything here.
+00:07:57 We're doing the opposite.
+00:07:59 Next, red and yellow.
+00:08:02 These lanterns should feel balanced,
+00:08:04 but right now the red is
+00:08:06 overpowering the yellow.
+00:08:08 So I bring red down slightly and
+00:08:11 lift yellow just enough until they
+00:08:13 sit at a similar intensity.
+00:08:16 It's a very subtle adjustment,
+00:08:18 but it immediately makes the
+00:08:20 image feel more balanced.
+00:08:23 Now, let's refine the
+00:08:24 quality of the overall color.
+00:08:26 Create another node.
+00:08:28 Go to Luminosity vs Saturation.
+00:08:30 If we zoom in,
+00:08:32 the lanterns look a bit flat,
+00:08:34 almost plastic.
+00:08:35 So we're going to reshape it.
+00:08:38 To make colors feel richer,
+00:08:40 we reduce saturation in the shadows and
+00:08:43 highlight, and let the
+00:08:44 midtones carry the weight.
+00:08:46 This is what I call the "Hero Zone".
+00:08:49 Start with the shadows, click on the
+00:08:51 lower range and bring it down.
+00:08:54 Then slowly adjust the transition
+00:08:57 until it feels smooth.
+00:08:59 Now look at the lanterns,
+00:09:00 they instantly have more depth.
+00:09:03 The colors feel layered,
+00:09:04 not flat, not digital.
+00:09:07 This behavior is actually very
+00:09:09 similar to how film
+00:09:10 responds to color.
+00:09:12 Now we do the same for
+00:09:13 highlights, but more gently.
+00:09:16 I prefer a much softer roll-off here,
+00:09:19 so the highlights don't feel
+00:09:20 harsh or digital.
+00:09:22 And just from this, your image
+00:09:24 already starts to move away from
+00:09:26 that digital look,
+00:09:27 even before we touch on any stylization.
+00:09:31 Let's quickly look
+00:09:32 at another example.
+00:09:34 In this street scene,
+00:09:35 there's a lot going on.
+00:09:37 Many competing colors.
+00:09:39 This time, instead of Hue vs Saturation,
+00:09:42 I use Color Slice.
+00:09:44 This tool feels more
+00:09:46 filmic in how it behaves.
+00:09:48 You can control hue, saturation and
+00:09:51 density within
+00:09:52 specific color ranges.
+00:09:54 Here,
+00:09:55 yellow isn't important,
+00:09:57 so I reduce it.
+00:09:58 The greenish-cyan scaffolding is
+00:10:00 distracting, so I lower both its
+00:10:03 saturation and density.
+00:10:05 And for the red taxi, just a small
+00:10:07 And for the red taxi, just a small
+00:10:08 boost to bring it forward.
+00:10:10 Then again,
+00:10:11 I apply Luminosity vs Saturation 
+00:10:14 to shape the
+00:10:15 depth of these colors.
+00:10:17 Now the image feels much more
+00:10:19 controlled and much more nuanced.
+00:10:22 If we want to go even further,
+00:10:24 we can clean things up surgically.
+00:10:26 Create a layer node.
+00:10:28 Use a qualifier to
+00:10:29 isolate the concrete road.
+00:10:31 There's a slight yellow tint here,
+00:10:33 so I removed just that.
+00:10:36 Now is this necessary?
+00:10:38 Not always, but I want
+00:10:39 you to see what's possible.
+00:10:42 So at level 2,
+00:10:43 we're not adding more color.
+00:10:45 We're organizing it.
+00:10:47 We're deciding what
+00:10:48 matters and what doesn't.
+00:10:50 Make sure you're comfortable with
+00:10:52 level 1 and level 2,
+00:10:53 because from here on,
+00:10:55 we start building actual looks.
+00:11:00 Alright, this is where
+00:11:01 we start creating looks.
+00:11:03 Up until now, everything we've done
+00:11:05 has been about control.
+00:11:07 Now we start shaping style.
+00:11:10 We begin with color toning,
+00:11:13 also known as split toning.
+00:11:15 This is where we apply different
+00:11:16 color tints to different tonal zones,
+00:11:19 often with contrasting colors.
+00:11:21 As a matter of fact, this is one way
+00:11:24 to get the classic "Teal and Orange" look,
+00:11:27 where shadows lean toward teal
+00:11:29 and skin tones sit in warmer tones.
+00:11:32 But of course,
+00:11:33 color grading is much more than that.
+00:11:36 At a higher level, we use color
+00:11:38 toning to do three things.
+00:11:40 First, creates color contrast.
+00:11:42 Second,
+00:11:43 guide attention to the subject.
+00:11:46 And third,
+00:11:47 shape the mood of the scene.
+00:11:50 Take a look at this example.
+00:11:52 This was taken at a street food vendor.
+00:11:55 This image is
+00:11:55 already color corrected.
+00:11:57 It looks fine.
+00:11:58 But it doesn't say much.
+00:12:00 So let's enhance it.
+00:12:02 Before we start,
+00:12:03 turn off the targeted colored adjustments
+00:12:05 from level 2.
+00:12:06 We'll bring them back later.
+00:12:09 Create a node after your
+00:12:10 light adjustment section.
+00:12:12 For this, we'll use a combination of
+00:12:14 Color Wheels and Log Wheels
+00:12:16 So we get a smooth
+00:12:17 and natural
+00:12:18 transition between tonal zones.
+00:12:20 Our goal here is simple –
+00:12:22 make the subject stand out.
+00:12:25 Bring up your vectorscope,
+00:12:27 set it to "Mid"
+00:12:28 so we can focus on midtones.
+00:12:31 Start with the Gamma wheel.
+00:12:33 Set the Luma Mix slider to 0,
+00:12:36 so your color adjustments won't
+00:12:37 affect the brightness of the image.
+00:12:40 Now gently push it
+00:12:41 toward a warm tone.
+00:12:44 Be subtle here.
+00:12:45 These controls are very sensitive.
+00:12:48 For this image, I'm keeping it close
+00:12:50 to center for a more natural feel.
+00:12:53 Now we create separation.
+00:12:56 Add a new node.
+00:12:57 Switch to Log wheels.
+00:12:59 Change the vectorscope view to "Low".
+00:13:03 In the shadows,
+00:13:04 push slightly toward teal.
+00:13:07 Again, keep it subtle.
+00:13:09 Then adjust the shadow range
+00:13:11 to control how much
+00:13:12 of that tint affects the midtones.
+00:13:15 Now look at the before and after.
+00:13:18 The subject immediately stands out.
+00:13:21 Next, we refine the highlights.
+00:13:24 Switch the vectorscope to "High".
+00:13:27 In the Highlight Wheel,
+00:13:28 add a slight warm tint,
+00:13:31 just enough to move from pure white
+00:13:33 to a softer creamy white.
+00:13:35 Then adjust the range
+00:13:37 for a smooth transition.
+00:13:39 It's a very small change,
+00:13:41 but it adds a lot of polish.
+00:13:43 At this point,
+00:13:44 the image has direction.
+00:13:46 Now, you can do your level 2
+00:13:48 color refinement adjustments.
+00:13:50 But as you can see,
+00:13:52 just from this technique alone,
+00:13:54 you can create
+00:13:55 many many many different looks.
+00:13:57 But we are not done yet.
+00:13:59 Let's polish it further.
+00:14:01 This is where Soft Clip comes in.
+00:14:04 Soft Clip is a simple but powerful
+00:14:06 way to shape your highlight rolloff
+00:14:09 and soften shadows.
+00:14:11 It's often used for that slightly
+00:14:12 milky shadow look.
+00:14:14 I have mixed feelings about it,
+00:14:16 but it's very common in modern grading.
+00:14:21 Create a node after
+00:14:22 your color adjustment.
+00:14:24 Go to Custom Curves
+00:14:25 and find Soft Clip.
+00:14:28 Start with shadows.
+00:14:30 Bring up the waveform
+00:14:31 and turn off "Color".
+00:14:33 First set your “Low” threshold.
+00:14:38 Then adjust “Low Soft”.
+00:14:39 to control how much
+00:14:41 you compress the shadows.
+00:14:43 Be careful here.
+00:14:44 You still want to preserve detail.
+00:14:47 Now, highlights.
+00:14:48 Here I'm more generous.
+00:14:50 I prefer a softer roll-off,
+00:14:52 so I increase the highlight
+00:14:54 compression until it feels smooth.
+00:14:57 And now, the image
+00:14:58 feels more refined.
+00:15:00 And if you think this is powerful,
+00:15:02 Level 4 takes it even further.
+00:15:08 Okay, this is the final level –
+00:15:11 the Boss Level.
+00:15:12 Up until now, we've been shaping
+00:15:14 light and organizing color.
+00:15:17 Now we're going to
+00:15:18 remap color itself.
+00:15:20 This is called color compression,
+00:15:22 or gamut compression.
+00:15:25 In level 1, we compressed light.
+00:15:28 Now we're compressing color.
+00:15:31 Instead of spreading colors across
+00:15:33 the entire spectrum,
+00:15:34 we start pulling them closer together,
+00:15:37 so the palette feels more cohesive
+00:15:39 and more unified.
+00:15:41 And for this,
+00:15:42 we use one of the most powerful tools
+00:15:44 in DaVinci Resolve –
+00:15:46  the RGB mixer.
+00:15:48 In here, we will use a technique
+00:15:50 called RGB Crosstalk,
+00:15:52 where information from one color
+00:15:54 channel is mixed into another.
+00:15:57 This is where things
+00:15:58 get a bit abstract.
+00:15:59 So instead of over-explaining it,
+00:16:02 let me simply show you.
+00:16:23 Create a node after your
+00:16:24 light adjustment section.
+00:16:26 Go to RGB mixer,
+00:16:28 I'll explain it as I go.
+00:16:30 First, Green Output.
+00:16:33 Turn on "Auto Normalize".
+00:16:35 This keeps your white balance stable
+00:16:36 as we mix channels.
+00:16:38 Also enable "Preserve Luminance" so
+00:16:41 brightness stays consistent.
+00:16:43 Now watch this.
+00:16:45 Increase blue in the Green Output.
+00:16:48 This is the part most people don't
+00:16:50 even know exists.
+00:16:51 What's happening here is that we're
+00:16:53 blending color channels together.
+00:16:56 Blues and greens start
+00:16:57 shifting toward cyan.
+00:16:59 Yellows and reds start
+00:17:00 leaning towards orange.
+00:17:03 And just from this,
+00:17:04 look at the image.
+00:17:06 The palette already
+00:17:07 feels more cohesive.
+00:17:09 This move, blue into green, is a
+00:17:11 classic film style adjustment to
+00:17:13 mimic Fuji or Kodak film stocks.
+00:17:16 The more blue you add, the more
+00:17:18 compressed and
+00:17:19 stylized the image becomes.
+00:17:22 But now, look at the skin tone,
+00:17:24 it's getting a bit too red.
+00:17:26 So we correct that.
+00:17:27 Add some red into the green output,
+00:17:30 and gently rotate the hue back until
+00:17:32 the skin looks natural again.
+00:17:35 Now compare the before and after,
+00:17:37 the image feels tighter,
+00:17:39 more focused, less random.
+00:17:42 We can push this further.
+00:17:44 Go to Blue Output.
+00:17:46 Turn on "Auto Normalize" again.
+00:17:48 Increase green.
+00:17:50 Then reduce red slightly
+00:17:52 to balance the overall hue.
+00:17:55 Now look at the vectorscope.
+00:17:57 The color distribution is even tighter,
+00:18:00 more compressed.
+00:18:01 And look at the image.
+00:18:03 The blues are warmer and those
+00:18:05 magenta patches in
+00:18:06 the skin are cleaned up.
+00:18:08 Skin tones look more flattering.
+00:18:10 And this becomes
+00:18:11 your new foundation.
+00:18:13 From here,
+00:18:13 you can bring back level 3 color toning
+00:18:16 level 2 color hierarchy,
+00:18:18 and refine everything on top of this.
+00:18:21 Just keep an eye on skin tones,
+00:18:23 our eyes are extremely sensitive to them.
+00:18:26 Every small shift can feel off,
+00:18:28 so adjust carefully.
+00:18:31 If you're using the Studio version
+00:18:32 of DaVinci Resolve,
+00:18:34 you have access
+00:18:34 to a few more tools
+00:18:36 that can really elevate the image.
+00:18:38 This is all about
+00:18:39 texture and finishing.
+00:18:41 I won't go too deep here,
+00:18:43 but I'll show you my current
+00:18:44 node placements.
+00:18:46 Right after your first
+00:18:47 Color Space Transform,
+00:18:48 add Noise Reduction
+00:18:50 just enough to clean up
+00:18:52 luminance and color noise.
+00:18:54 Then, after building your look,
+00:18:56 you can start adding texture,
+00:18:58 Bloom or Glow to soften the light,
+00:19:01 Halation to add the subtle
+00:19:03 reddish edge around highlights.
+00:19:05 If needed, you can add Sharpening,
+00:19:08 but personally, my Sony footage is
+00:19:10 already too sharp,
+00:19:12 so I usually go the other way,
+00:19:14 and soften it slightly to
+00:19:15 reduce that digital edge.
+00:19:18 I also use Lens Blur to blur out the
+00:19:20 edges of the frame.
+00:19:21 And finally, Film Grain.
+00:19:24 This ties everything together and
+00:19:26 adds a more organic feel.
+00:19:28 None of this is required,
+00:19:30 but if you want that final layer
+00:19:31 of polish, this is where
+00:19:33 it comes from.
+00:19:35 We've covered a lot,
+00:19:37 so let's simplify it.
+00:19:39 First, we normalize the image.
+00:19:42 Then, we fix the light.
+00:19:44 We balance exposure, shape contrast,
+00:19:47 and control where the viewer looks.
+00:19:49 Next, we shape color.
+00:19:52 First, we compress it
+00:19:53 to build a cohesive base.
+00:19:55 Then, we tone it to
+00:19:57 add separation and mood.
+00:20:00 And at the very end, we polish.
+00:20:03 So if you understand this workflow,
+00:20:05 you don't need LUTs,
+00:20:06 you don't need plugins.
+00:20:07 Got questions or you want to
+00:20:09 practice with my footage?
+00:20:11 Just let me know in the comments.
+00:20:12 We've got a lot more to explore and
+00:20:14 I'll see you in the next one.

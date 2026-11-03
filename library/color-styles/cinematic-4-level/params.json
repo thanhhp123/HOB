@@ -1,0 +1,52 @@
+{
+  "title": "Cinematic 4 level",
+  "strength": 1.0,
+  "rgb_mixer": {
+    "red": [1.0, 0.0, 0.0],
+    "green": [0.09, 0.60, 0.29],
+    "blue": [-0.10, 0.20, 0.90],
+    "preserve_luminance": true
+  },
+  "toning": {
+    "midtone": [0.02, 0.0, -0.01],
+    "shadow": [-0.15, 0.0, 0.18],
+    "highlight": [0.09, 0.0, -0.26],
+    "log_ranges": [0.359, 0.362],
+    "low_range": 0.14,
+    "high_range": 0.31,
+    "log_scale": 0.1,
+    "gamma_scale": 0.96
+  },
+  "lum_vs_sat": {
+    "shadow_end": 0.24,
+    "shadow_floor": 0.0,
+    "highlight_start": 0.42,
+    "highlight_floor": 0.8
+  },
+  "soft_clip": {
+    "highlight_knee": 0.42,
+    "highlight_soft": 1.0,
+    "shadow_lift": 0.01,
+    "low_soft": 10,
+    "high_soft": 100
+  },
+  "variants": {
+    "soft": {
+      "toning": {"log_scale": 0.05, "gamma_scale": 0.48, "high_range": 0.448, "log_ranges": [0.333, 0.55]}
+    },
+    "neutral": {
+      "toning": {"enabled": false}
+    },
+    "natural": {
+      "rgb_mixer": {"enabled": false},
+      "toning": {"enabled": false},
+      "soft_clip": {"enabled": false}
+    },
+    "level1": {
+      "rgb_mixer": {"enabled": false},
+      "toning": {"enabled": false},
+      "soft_clip": {"enabled": false},
+      "lum_vs_sat": {"enabled": false}
+    }
+  }
+}
