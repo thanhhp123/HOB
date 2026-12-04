@@ -1,0 +1,564 @@
+00:00:00 If you think color grading is just
+00:00:02 orange and teal,
+00:00:03 you're limiting yourself.
+00:00:05 This time,
+00:00:06 we focus entirely on the aesthetics.
+00:00:09 We're going to break down and
+00:00:11 recreate different film-inspired
+00:00:13 looks inside DaVinci Resolve.
+00:00:15 So you can start building your own
+00:00:17 signature looks instead
+00:00:19 of copying everyone else's.
+00:00:21 All of this was shot during the
+00:00:23 first weekend of
+00:00:24 Spring in Lund, Sweden.
+00:00:26 And if you want to color grade along
+00:00:28 with me in real time,
+00:00:30 leave a comment below and I'll share
+00:00:32 the original footage.
+00:00:34 In order to make
+00:00:35 your digital footage look filmic,
+00:00:38 we must first break down the
+00:00:40 characteristics of film.
+00:00:42 Film is not just a color palette or
+00:00:44 a film grain overlay.
+00:00:46 Film is a behavior –
+00:00:49 Highlights roll off more gently,
+00:00:51 colors feel more cohesive,
+00:00:53 saturation is richer but more controlled,
+00:00:56 combined with analog imperfections
+00:00:58 such as halation, glow and film grain.
+00:01:02 These behaviors are what give film
+00:01:04 its organic character.
+00:01:06 And this is important –
+00:01:08 Building a convincing film look is
+00:01:10 really the result of many small
+00:01:13 decisions working together.
+00:01:15 Tonal shaping, color distribution,
+00:01:18 color toning, saturation behavior,
+00:01:20 texture and final polish.
+00:01:23 So now, let's manually create
+00:01:26 several Kodak and Fuji-inspired looks.
+00:01:29 Then we'll explore batch grading.
+00:01:32 Because film isn't just one frame.
+00:01:35 It's consistency across
+00:01:37 the entire project.
+00:01:40 Before we start designing a look,
+00:01:42 we must first prepare
+00:01:44 the image properly.
+00:01:46 Now this video is mainly focused on
+00:01:48 aesthetics and color design,
+00:01:50 so we'll just move through the
+00:01:52 correction stage fairly quickly.
+00:01:54 If you're an absolute beginner,
+00:01:56 just follow along for now.
+00:01:58 I'll link my previous workflow
+00:01:59 videos below where I go much deeper
+00:02:02 in color correction.
+00:02:04 I first normalized the footage using
+00:02:06 Color Space Transform.
+00:02:08 My workflow is pretty simple.
+00:02:10 I transformed the footage into
+00:02:12 DaVinci Wide Gamut for grading,
+00:02:14 then transform it back
+00:02:16 into Rec.709 for YouTube delivery.
+00:02:19 This part is fairly standard,
+00:02:21 but there are two creative decisions
+00:02:23 I want to point out.
+00:02:25 For tone mapping,
+00:02:26 I'm choosing "Simple"
+00:02:28 instead of "DaVinci".
+00:02:29 A little more analog.
+00:02:31 And I also have
+00:02:32 saturation compression enabled.
+00:02:35 We'll come back to this later once
+00:02:36 we start shaping colors.
+00:02:39 Let's bring back
+00:02:39 some shape and depth.
+00:02:42 Using the HDR Wheels,
+00:02:44 I gently bring down "Light"
+00:02:46 to recover some
+00:02:47 depth in the midtones.
+00:02:49 Lower "Shadow" slightly.
+00:02:51 Then lift "Highlight" to bring back
+00:02:53 some of the soft glow
+00:02:54 from the wall behind him.
+00:02:57 Look at it before and after,
+00:02:58 the image already
+00:02:59 starts gaining more shape.
+00:03:02 This footage was already white
+00:03:03 balanced on location,
+00:03:05 so we're good to go.
+00:03:07 Finally, I add a bit of contrast to
+00:03:10 give the image more shape.
+00:03:12 And now we have a clean, neutral
+00:03:14 starting point ready
+00:03:15 for creative grading.
+00:03:18 Just remember that color grading is
+00:03:19 mostly meaningless
+00:03:21 when you don't know what you're
+00:03:22 trying to say through colors.
+00:03:24 So for this scene, let's say we want
+00:03:26 to capture the feeling
+00:03:27 of a warm spring morning.
+00:03:30 I want to recreate
+00:03:31 a look inspired by Kodak Gold 200.
+00:03:34 Kodak Gold is known for its warm tones,
+00:03:37 rich colors
+00:03:38 and flattering skin tones,
+00:03:40 which fits perfectly with the
+00:03:42 feeling we're going for here.
+00:03:46 Create a new node after your
+00:03:48 correction section
+00:03:49 and open the RGB mixer.
+00:03:51 This technique is
+00:03:52 called RGB Crosstalk.
+00:03:55 And don't worry if this feels
+00:03:56 confusing at first.
+00:03:58 The important thing is to watch how
+00:04:00 the overall color palette changes.
+00:04:08 Make sure "Preserve Luminance" is
+00:04:10 enabled so we don't shift the
+00:04:12 brightness of the image.
+00:04:13 And enable "Auto Normalize" throughout
+00:04:16 this process to keep
+00:04:17 the white balance stable.
+00:04:19 Now watch what happens.
+00:04:21 In the Red Output,
+00:04:22 I slightly increase green.
+00:04:25 This pushes red away from magenta
+00:04:27 and toward orange,
+00:04:29 which helps skin tone feel warmer
+00:04:31 and more natural.
+00:04:33 Then in the Green Output,
+00:04:35 I mix in a touch of red and blue
+00:04:37 to warm up the greens and
+00:04:39 shift the overall palette into
+00:04:41 Kodak's warmer color.
+00:04:43 Finally in the Blue Output,
+00:04:45  I add some green and reduce red to soften
+00:04:49 the blues and make
+00:04:50 the palette feel more cohesive.
+00:04:53 The shift is actually very subtle,
+00:04:55 but if you look at the vectorscope,
+00:04:57  the colors now sit closer together
+00:04:59  instead of being stretched .
+00:05:01 And of course, you can push this
+00:05:03 technique much further if you want a
+00:05:05 more stylized look.
+00:05:07 But for this project, I want to keep
+00:05:09 things relatively natural.
+00:05:12 Now, let's shape the
+00:05:13 overall tone of the image.
+00:05:15 I like to use film packaging as a
+00:05:18 loose visual reference.
+00:05:19 So we'll use that as
+00:05:20 inspiration for our look.
+00:05:23 Create a new node
+00:05:24 after the RGB mixer.
+00:05:26 If you're using the free version,
+00:05:29 you can simply push the Gamma wheel
+00:05:31 slightly toward gold
+00:05:32 in the Primaries panel.
+00:05:35 But if you have the Studio version,
+00:05:37 I prefer using
+00:05:38 Chromatic Adaptation for this.
+00:05:41 I shot this at 5600K, but I
+00:05:44 want the image to feel warmer and
+00:05:46 slightly more nostalgic.
+00:05:48 So I lower the target color
+00:05:50 temperature and add just
+00:05:52 a touch of magenta tint.
+00:05:55 The image immediately starts leaning
+00:05:57 into that Kodak warmth.
+00:06:00 Next, I want to introduce a subtle
+00:06:02 magenta tint into the shadows.
+00:06:05 Create another node and
+00:06:07 go to the Log Wheels.
+00:06:09 Push the Shadow's Wheel
+00:06:10 slightly towards magenta.
+00:06:12 Then soften the transition using the
+00:06:14 lower range control.
+00:06:16 At first, the shadows might look
+00:06:18 slightly dirty or exaggerated.
+00:06:21 We'll clean this up later
+00:06:22 during the polish stage.
+00:06:25 Now that the overall look is
+00:06:26 established, we can
+00:06:28 start refining the image.
+00:06:30 This is where small refinements
+00:06:32 start making a
+00:06:34 surprisingly big difference.
+00:06:36 Sometimes I'll slightly shift
+00:06:38 certain hues or adjust the intensity
+00:06:40 of certain colors
+00:06:42 using tools like
+00:06:43 color slides or curves.
+00:06:45 Nothing dramatic, just small
+00:06:47 refinements to make the
+00:06:49 palette feel more unified.
+00:06:53 But one of the biggest things that
+00:06:55 helps digital footage feel less
+00:06:57 digital is saturation compression.
+00:06:59 When highly saturated colors get
+00:07:01 pushed into a smaller color space
+00:07:04 like Rec. 709, they often
+00:07:06 clip into harsh
+00:07:07 blocks of neon color.
+00:07:09 Saturation compression helps
+00:07:11 smooth out those transitions.
+00:07:14 The easiest method is enabling
+00:07:16 "Saturation Compression" directly
+00:07:19 inside Color Space Transform,
+00:07:22 Next,
+00:07:23 I like using Luminosity vs Saturation
+00:07:26 to gently reduce
+00:07:27 saturation in the shadows
+00:07:28 and highlights.
+00:07:30 This helps clean up the image while
+00:07:32 allowing the midtones to feel richer
+00:07:35 and more layered.
+00:07:37 Finally, we can shape the tonal rolloff
+00:07:40 using Soft Clip.
+00:07:42 If you've followed my channel for a
+00:07:44 while, you already know I prefer
+00:07:46 richer shadows over
+00:07:48 heavily faded blacks.
+00:07:50 For this look,
+00:07:51 I'm keeping it subtle.
+00:07:53 From here,
+00:07:54 you can push the look even further
+00:07:56 with texture tools such as
+00:07:58 Glow, Halation,
+00:07:59 and Film Grain.
+00:08:01 And this is really the core idea
+00:08:03 behind building your own film look:
+00:08:05 not one magic adjustment –
+00:08:07 but many small decisions working together.
+00:08:10 And now that we understand the
+00:08:12 behavior behind the look,
+00:08:13 let's push it in another direction.
+00:08:18 This next look is
+00:08:19 inspired by Kodak UltraMax 400.
+00:08:22 Compared to Kodak Gold,
+00:08:24 UltraMax tends to feel
+00:08:26 slightly more balanced,
+00:08:28 with stronger blues and greens while
+00:08:30 still retaining Kodak's
+00:08:31 characteristic warmth.
+00:08:34 And this time,
+00:08:35 we don't have to start from scratch.
+00:08:37 The image is already color corrected.
+00:08:39 And we can reuse most of the
+00:08:41 RGB crosstalk settings
+00:08:43 from the previous look.
+00:08:45 I only make a few small adjustments
+00:08:47 to push the yellows a
+00:08:48 little further and maintain
+00:08:50 a better balance between
+00:08:52 the warm brick walls and blue sky.
+00:08:55 This time, I'm also skipping
+00:08:57 Chromatic Adaptation because I want
+00:09:00 to preserve some of the natural
+00:09:01 daylight neutrality in the image.
+00:09:04 Instead, I introduce a subtle
+00:09:06 cerulean tint into the shadows,
+00:09:09 then use color slice to
+00:09:10 increase the density and
+00:09:12 saturation of the yellows.
+00:09:14 After that,
+00:09:15 it's the same polishing process,
+00:09:17 Lum vs Sat
+00:09:19 for cleaner tonal seperation
+00:09:21 Soft Clip for gentle roll-off,
+00:09:23 then texture tools
+00:09:25 such as Halation, Glow,
+00:09:27 and Film Grain.
+00:09:28 Notice how the workflow barely
+00:09:30 changed, yet building different
+00:09:32 looks suddenly becomes
+00:09:34 much less mysterious.
+00:09:36 So now that we've explored Kodak's
+00:09:38 warmer palette, let's move in a
+00:09:40 completely different direction –
+00:09:42 Fuji.
+00:09:45 Fuji film stocks are often
+00:09:46 associated with cooler,
+00:09:48 cleaner greens and a more
+00:09:49 neutral overall balance.
+00:09:52 Since it's the first week of spring,
+00:09:54 this time I want the greens to
+00:09:56 become the main character.
+00:09:59 This look is inspired by
+00:10:00 Fujichrome Provia 100F, which is known
+00:10:03 for its natural color reproduction,
+00:10:06 balanced saturation
+00:10:07 and deep rich blacks.
+00:10:10 This image is already color corrected,
+00:10:12 so once again we can
+00:10:13 focus mostly on palette shaping.
+00:10:16 This time, I want to shift the
+00:10:18 palette away from
+00:10:19 Kodak's golden warmth,
+00:10:21 and push the image towards Fuji's
+00:10:23 cooler emerald greens.
+00:10:26 Start with the Red Output
+00:10:27 and enable "Auto Normalize".
+00:10:29 I pull down Green slightly to remove
+00:10:32 some of the yellow
+00:10:33 from the skin tones
+00:10:34 and shift them toward Fuji's
+00:10:36 cleaner pink-red balance.
+00:10:38 Then in the Green Output,
+00:10:40 I boost Red and lower Blue
+00:10:42 to cool down the greens and push the
+00:10:45 foliage toward that
+00:10:46 fresh Fuji signature color.
+00:10:49 To rebalance the palette,
+00:10:51 I go into the Blue Output
+00:10:53 and make a few small adjustments to
+00:10:55 compress the colors back together.
+00:10:58 Don't get too attached
+00:10:59 to exact numbers here.
+00:11:01 The vectorscope is here to guide
+00:11:03 your overall color distribution,
+00:11:05 not to give you fixed
+00:11:06 settings to memorize.
+00:11:08 Now the image still
+00:11:10 feels slightly warm to me,
+00:11:12 so I use Chromatic Adaptation to
+00:11:14 cool the image down
+00:11:15 and restore a
+00:11:16 cleaner neutral balance.
+00:11:19 And unlike the Kodak look, I'm
+00:11:21 intentionally avoiding additional
+00:11:23 color toning here
+00:11:24 because I want the image to feel
+00:11:26 fresh and natural.
+00:11:28 Finally, I slightly deepen the
+00:11:30 yellow-green density to give the
+00:11:32 foliage a little more richness.
+00:11:35 Then apply the same polishing
+00:11:37 process and texture
+00:11:38 refinements from earlier.
+00:11:41 Now the image feels fresh, airy,
+00:11:44 clean, and very distinctly Fuji.
+00:11:49 We now walk over to the city park to
+00:11:51 join the bonfire to welcome the
+00:11:53 arrival of spring.
+00:11:55 This look is inspired by
+00:11:56 Fuji Superior X-TRA 400, which is known
+00:12:00 for its vivid colors,
+00:12:01 punchy contrast, and subtle magenta
+00:12:04 undertones in the shadows.
+00:12:07 This image is already color corrected,
+00:12:09 so once again we can
+00:12:10 reuse most of the previous
+00:12:12 Fuji palette shaping.
+00:12:14 This time, I warm up the image
+00:12:16 slightly using Chromatic Adaptation.
+00:12:19 Then, I introduce a subtle magenta
+00:12:22 tint into the shadows.
+00:12:24 And interestingly,
+00:12:26 the image starts leaning slightly
+00:12:27 sweeter and more nostalgic.
+00:12:30 The fire itself still feels a little
+00:12:32 too harsh to me,
+00:12:34 so I increase the
+00:12:35 yellow-orange density to bring back
+00:12:37 more richness and
+00:12:38 energy into the flames.
+00:12:40 After that,
+00:12:41 it's the same polishing process,
+00:12:43 Lum vs Sat, Soft Clip,
+00:12:46 and texture refinements.
+00:12:48 And once you become familiar with
+00:12:50 these small adjustments,
+00:12:52 building your own signature looks starts
+00:12:53 becoming surprisingly flexible.
+00:12:57 Before we move on to batch grading,
+00:13:00 I wanna quickly show you a few more
+00:13:02 stylistic variations.
+00:13:04 Sometimes,
+00:13:05 removing color entirely
+00:13:07 can actually make an image
+00:13:09 feel even more emotional.
+00:13:11 For black and white images,
+00:13:13 I prefer enabling
+00:13:15 "Monochrome" directly inside
+00:13:16 the RGB mixer
+00:13:18 This allows me to control how bright
+00:13:21 different color channels
+00:13:22 appear in black and white,
+00:13:24 which gives much more control over
+00:13:26 contrast and tonal separation.
+00:13:28 And black and white images are
+00:13:30 powerful for a reason.
+00:13:32 Once color disappears, the eye
+00:13:34 naturally starts paying attention to
+00:13:36 light, shadow, texture,
+00:13:40 shape and emotion.
+00:13:42 The image starts
+00:13:43 feeling more timeless.
+00:13:46 We can also push this further into
+00:13:48 sepia tones for memories, flashbacks
+00:13:50 or dreamlike sequences.
+00:13:53 I simply warm the image using the
+00:13:55 gamma wheel until the monochrome
+00:13:57 image starts leaning
+00:13:58 into that faded brown tone.
+00:14:02 Now, what if we intentionally move
+00:14:04 away from clean and
+00:14:06 polished altogether?
+00:14:07 Vintage looks are interesting
+00:14:09 because they often work by carefully
+00:14:11 introducing imperfections
+00:14:13 back into the image.
+00:14:14 Things like faded blacks,
+00:14:16 compressed highlights,
+00:14:18 shifted colors,
+00:14:19 reduced saturation,
+00:14:21 and uneven color separation.
+00:14:23 In other words, we start breaking
+00:14:25 some of the rules we've been
+00:14:26 following so far.
+00:14:28 For this look, I first borrow the
+00:14:31 Kodak palette we created earlier.
+00:14:33 Then, I use another RGB mixer to
+00:14:36 reduce saturation more organically
+00:14:39 across the color channels,
+00:14:41 almost like
+00:14:42 simulating chemical aging.
+00:14:44 For example, if I want to reduce the
+00:14:46 overall saturation by
+00:14:48 roughly 20%, I'll set the
+00:14:50 Red, Green and Blue
+00:14:52 Channel Outputs to around 0.8.
+00:14:55 The image immediately starts looking
+00:14:57 older, softer and
+00:14:59 less digitally clean.
+00:15:01 Next, I cool the image slightly
+00:15:03 using Chromatic Adaptation, then
+00:15:06 push the color shifts further :
+00:15:08 Magenta in the shadows, green yellow
+00:15:10 in the highlights, just like aging
+00:15:12 film prints often
+00:15:14 develop over time.
+00:15:16 And unlike earlier examples,
+00:15:18 I actually leave some of the shadow
+00:15:20 and highlight saturation
+00:15:21 slightly dirty instead
+00:15:23 of perfectly cleaned up.
+00:15:25 Then, in Soft Clip,
+00:15:27 I heavily fade the blacks
+00:15:29 and compress the highlights 
+00:15:30 to flatten the image
+00:15:31 and soften the
+00:15:32 modern digital contrast.
+00:15:35 And this is what makes understanding
+00:15:36 color behavior so powerful.
+00:15:39 Once you understand the rules, you
+00:15:41 can start breaking them intentionally.
+00:15:45 Last but not least,
+00:15:47 This warm and cozy cafe is about to
+00:15:49 become cold, harsh and dramatic
+00:15:52 using a classic cinematic
+00:15:53 process called Bleach Bypass.
+00:15:57 We retain the Kodak palette,
+00:16:00 but cool down the image using
+00:16:01 Chromatic Adaptation and
+00:16:03 introduce a subtle indigo tint into
+00:16:06 the shadows to
+00:16:06 create a heavier mood.
+00:16:08 Now we apply the
+00:16:10 actual bleach bypass effect,
+00:16:12 create a layer node and change the
+00:16:14 composite mode to Overlay.
+00:16:17 Then in the lower layer, go into the
+00:16:19 RGB mixer and enable "Monochrome".
+00:16:23 This essentially fuses a monochrome
+00:16:25 image back onto the
+00:16:26 original color image,
+00:16:28 which immediately creates a much
+00:16:30 harsher contrast response.
+00:16:33 To recover some detail in the
+00:16:35 highlights and shadows,
+00:16:36 I use custom curves with
+00:16:38 Editable Splines enabled.
+00:16:41 Lowering the overall pivot slightly
+00:16:43 pushes the image toward a darker
+00:16:45 heavier atmosphere.
+00:16:47 And if the image still feels too
+00:16:49 colorful, in the upper layer,
+00:16:52 I selectively reduce the warmer hues
+00:16:54 like Reds, Skin Tones and Yellows to
+00:16:57 strip away some of
+00:16:58 the remaining warmth.
+00:17:00 After the usual polishing process,
+00:17:02 the transformation
+00:17:03 becomes much more dramatic.
+00:17:05 And hopefully by now, you can see
+00:17:08 that color grading is not just about
+00:17:09 applying a so-called "cinematic look".
+00:17:12 It's about shaping
+00:17:13 emotional atmosphere.
+00:17:15 There's an entire spectrum of visual
+00:17:17 possibilities available to you
+00:17:19 far beyond the usual
+00:17:20 orange-and-teal formula.
+00:17:23 But building one beautiful frame is
+00:17:25 only half the challenge.
+00:17:27 The real challenge is consistency –
+00:17:29 Making multiple shots feel like they
+00:17:31 belong in the same world.
+00:17:33 And this is where batch grading
+00:17:34 becomes incredibly powerful.
+00:17:37 First, put all the
+00:17:38 relevant clips in the same group.
+00:17:42 Somethings usually stay
+00:17:43 constant across a scene :
+00:17:46 Your color space transforms,
+00:17:47 your palette shaping,
+00:17:49 your polishing, your texture.
+00:17:51 And then you have a smaller set of
+00:17:53 variables, mainly exposure,
+00:17:56 white balance, and small
+00:17:58 shot-to-shot refinements.
+00:18:00 And this is why Group Pre-Clip and
+00:18:02 Group Post-Clip become so powerful.
+00:18:05 Everything shared across the
+00:18:07 sequence can live
+00:18:08 inside the group structure,
+00:18:10 And suddenly, the entire workflow
+00:18:12 becomes much
+00:18:13 cleaner and more focused.
+00:18:15 Now personally,
+00:18:17 there are two things I pay
+00:18:18 the most attention to
+00:18:19 when matching shots.
+00:18:21 Light distribution
+00:18:22 and color temperature.
+00:18:24 Because even subtle inconsistencies
+00:18:26 in brightness or color temperature
+00:18:28 can break the illusion
+00:18:29 that shots belong together.
+00:18:32 For exposure consistency, I highly
+00:18:35 recommend using false color at the
+00:18:37 very end of the pipeline.
+00:18:39 It removes a lot of the blind guessing
+00:18:41 and helps keep your tonal
+00:18:43 balance much more
+00:18:44 unified across shots.
+00:18:46 And for color temperature,
+00:18:48 tools like Chromatic Adaptation become
+00:18:50 incredibly useful for keeping every
+00:18:52 scene inside the same visual world.
+00:18:56 But if you only have the free version,
+00:18:58 you can still refer to your
+00:18:59 parade and vectorscope to check the
+00:19:01 alignment between shots.
+00:19:04 Color grading is not about chasing
+00:19:05 looked, it's about building a world.
+00:19:08 Got questions?
+00:19:09 Or if you want the free footage?
+00:19:11 Just let me know below.

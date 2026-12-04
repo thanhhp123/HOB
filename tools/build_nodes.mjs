@@ -25,7 +25,13 @@
 //            editor: {"shadow": [r, g, b], "highlight": [r, g, b], "low_range": 0.359,
 //            "high_range": 0.362} in Log wheel numbers. Ranges default to toning.log_ranges of
 //            params.json. Without --tone Split Tone stays neutral: the tutorial's teal/orange is
-//            one example, not a default.
+//            one example, not a default. A style whose Log wheels are part of the look (film
+//            stocks) sets toning.split_tone: true, and then toning.shadow/highlight fill the node
+//            unless --tone gives other numbers; --tone none leaves it neutral.
+// rgb_mixer.saturation (a "De-Sat" mixer s/s/s with Preserve Luminance) goes to the primary
+//            Saturation of node 8 as s * 50, the panel scale.
+// lum_vs_sat.curve [[input_lum, saturation], ...] (panel readout, 1 = unchanged) fills node 13
+//            with the tutorial's own points; without it the LUT thresholds are used.
 // --log      footage is log: node 01 is left on "Use timeline" for the editor to set
 //            the camera's color space (codes for S-Gamut3 are not verified here).
 // --input    footage color space for node 01 as <colorspace>,<gamma>, codes as found in
@@ -162,7 +168,7 @@ function merge(base, over) {
 const rgb = ([r, g, b]) => ({ r, g, b });
 const scaled = (v, s) => v.map((x) => x * s);
 
-function nodes(p, { log, input, tone, exposure, light, contrast }) {
+function nodes(p, { log, input, tone, exposure, light, contrast, out }) {
   const t = p.toning || {};
   const on = (stage) => p[stage]?.enabled !== false;
   const [lowRange, highRange] = [tone?.low_range ?? t.log_ranges?.[0], tone?.high_range ?? t.log_ranges?.[1]];
@@ -175,7 +181,10 @@ function nodes(p, { log, input, tone, exposure, light, contrast }) {
   const [R, G, B] = [row(m.red), row(m.green), row(m.blue)];
 
   const ls = p.lum_vs_sat; // y = sat gain / 2 (0.5 = unchanged)
-  const lumVsSat = [
+  // lum_vs_sat.curve: points as the panel reads them, [Input Lum, Saturation] in DI. The tree
+  // runs in DI like the tutorial, so its numbers go in as-is; the *_end/*_start fields are the
+  // LUT model's Rec.709-range thresholds and only stand in when there is no curve.
+  const lumVsSat = ls.curve ? ls.curve.map(([x, s]) => ({ x, y: s / 2 })) : [
     { x: 0, y: ls.shadow_floor / 2 }, { x: ls.shadow_end, y: 0.5 },
     { x: ls.highlight_start, y: 0.5 }, { x: 0.52, y: ls.highlight_floor / 2 },
     { x: 1, y: ls.highlight_floor / 2 },
@@ -183,6 +192,18 @@ function nodes(p, { log, input, tone, exposure, light, contrast }) {
 
   const cstIn = input ? { inputColorSpace: input[0], inputGamma: input[1] } : log ? {} : {
     inputColorSpace: 'REC709_COLORSPACE', inputGamma: 'TWOPOINTFOUR_GAMMA',
+  };
+  // output_transform: CST Out tone / gamut mapping, enum names as found in Resolve.exe
+  // (TM_NONE, TM_CLIP, TM_SIMPLE, TM_DRT_V1, TM_DRT_V2, ...; GM_NONE, GM_CLIP, GM_RCM_1, ...).
+  const ot = { ...(p.output_transform || {}), ...(out || {}) };
+  const cstOut = {
+    ...(ot.tone_mapping && { tmType: ot.tone_mapping }),
+    ...(ot.gamut_mapping && { gmType: ot.gamut_mapping }),
+    ...(ot.sat_knee !== undefined && { satKnee: ot.sat_knee }),
+    ...(ot.sat_max !== undefined && { satMax: ot.sat_max }),
+    ...(ot.src_nits !== undefined && { srcLumMax: ot.src_nits }),
+    ...(ot.dst_nits !== undefined && { dstLumMax: ot.dst_nits }),
+    ...(ot.raw || {}), // other CST params by wire name, e.g. {"isSrcLumMaxCustomEnabled": {"int": 1}}
   };
   const ui = (o) => normalizeGradeParams({ space: 'ui', ...o });
   const zones = {};
@@ -203,7 +224,8 @@ function nodes(p, { log, input, tone, exposure, light, contrast }) {
     ['Contrast', contrast ? ui({ contrast: contrast.contrast ?? 1, pivot: contrast.pivot ?? PIVOT, lift: [0, 0, 0, contrast.lift ?? 0] })
       : { customCurves: { y: [{ x: 0, y: 0 }, { x: PIVOT, y: PIVOT }, { x: 1, y: 1 }] } }, true, 0],
     ['Subject Lift', null, true, 0],
-    ['Color Compression', { rgbMixer: { rr: R[0], gr: R[1], br: R[2], rg: G[0], gg: G[1], bg: G[2], rb: B[0], gb: B[1], bb: B[2] } }, on('rgb_mixer'), 1],
+    ['Color Compression', { ...(m.saturation !== undefined && m.saturation !== 1 && ui({ saturation: m.saturation * 50 })),
+      rgbMixer: { rr: R[0], gr: R[1], br: R[2], rg: G[0], gg: G[1], bg: G[2], rb: B[0], gb: B[1], bb: B[2] } }, on('rgb_mixer'), 1],
     ['Warm Midtones', ui({ gamma: { ...rgb(scaled(t.midtone || [0, 0, 0], gamK)), master: 0 }, lumMixSlider: LUM_MIX_ZERO }), on('toning'), 1],
     // Log wheel ranges are the codec's contrastLowRange/HighRange (panel ↓Rng/↑Rng).
     ['Split Tone', tone ? ui({ logShadow: rgb(tone.shadow), logHigh: rgb(tone.highlight),
@@ -219,7 +241,7 @@ function nodes(p, { log, input, tone, exposure, light, contrast }) {
     ['CST Out Rec709', { ofx: { pluginId: CST, options: { version: '1.4' }, params: {
       inputColorSpace: 'DWG_COLORSPACE', inputGamma: 'DAV_INTER_OETF_GAMMA',
       outputColorSpace: 'REC709_COLORSPACE', outputGamma: 'TWOPOINTFOUR_GAMMA',
-      doFwdOOTF: { int: 0 }, doInvOOTF: { int: 0 } } } }, true, 2],
+      doFwdOOTF: { int: 0 }, doInvOOTF: { int: 0 }, ...cstOut } } }, true, 2],
   ];
 }
 
@@ -234,14 +256,25 @@ async function main() {
   if (variant && !variants?.[variant]) throw new Error(`no variant "${variant}" in params.json`);
   const p = variant ? merge(base, variants[variant]) : base;
 
-  const tone = opt('--tone') ? JSON.parse(fs.readFileSync(opt('--tone'), 'utf8')) : null;
+  const t = p.toning || {};
+  // toning.log_wheel_scale (or --tone-scale) scales the variant's Log wheel: in Resolve the
+  // wheel acts far stronger than the LUT model (UltraMax shadow cast ~17 at scale 1).
+  // A --tone file is a per-scene choice and is used as given.
+  const ts = Number(opt('--tone-scale') ?? t.log_wheel_scale ?? 1);
+  if (Number.isNaN(ts)) throw new Error('--tone-scale takes a number, e.g. 0.4');
+  const tone = opt('--tone') === 'none' ? null
+    : opt('--tone') ? JSON.parse(fs.readFileSync(opt('--tone'), 'utf8'))
+      : t.split_tone ? { shadow: scaled(t.shadow || [0, 0, 0], ts), highlight: scaled(t.highlight || [0, 0, 0], ts) } : null;
   const input = opt('--input')?.split(',');
   if (input && input.length !== 2) throw new Error('--input takes <colorspace>,<gamma>');
   const light = opt('--light') ? JSON.parse(fs.readFileSync(opt('--light'), 'utf8')) : null;
   const exposure = opt('--exposure') !== undefined ? Number(opt('--exposure')) : 0;
   if (Number.isNaN(exposure)) throw new Error('--exposure takes stops, e.g. -0.5');
   const contrast = opt('--contrast') ? JSON.parse(fs.readFileSync(opt('--contrast'), 'utf8')) : null;
-  const list = nodes(p, { log: args.includes('--log'), input, tone, exposure, light, contrast });
+  // --tm / --gm override output_transform for tests, e.g. --tm TM_SIMPLE --gm GM_RCM_1
+  const outT = { ...(opt('--tm') && { tone_mapping: opt('--tm') }), ...(opt('--gm') && { gamut_mapping: opt('--gm') }),
+    ...(opt('--cst-out') && { raw: JSON.parse(opt('--cst-out')) }) };
+  const list = nodes(p, { log: args.includes('--log'), input, tone, exposure, light, contrast, out: outT });
   const perRow = [0, 0, 0];
   const graph = list.map(([label, prm, enabled, r]) => ({
     label, params: prm, enabled,

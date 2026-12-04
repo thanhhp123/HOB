@@ -1,0 +1,78 @@
+{
+  "title": "Film looks",
+  "strength": 1.0,
+  "rgb_mixer": {
+    "red": [0.95, 0.04, 0.00],
+    "green": [0.04, 0.85, 0.09],
+    "blue": [-0.09, 0.29, 0.80],
+    "preserve_luminance": true
+  },
+  "chromatic_adaptation": {
+    "source_k": 5600,
+    "source_tint": 0.0,
+    "target_k": 4000,
+    "target_tint": 5.0
+  },
+  "toning": {
+    "split_tone": true,
+    "shadow": [0.02, -0.03, 0.14],
+    "highlight": [0.0, 0.0, 0.0],
+    "midtone": [0.0, 0.0, 0.0],
+    "log_ranges": [0.333, 0.55],
+    "low_range": 0.14,
+    "high_range": 0.448,
+    "log_scale": 0.1,
+    "gamma_scale": 0.96
+  },
+  "lum_vs_sat": {
+    "shadow_end": 0.38,
+    "shadow_floor": 0.0,
+    "highlight_start": 0.46,
+    "highlight_floor": 0.6,
+    "curve": [[0, 0], [0.43, 1], [0.62, 1], [0.78, 0.83], [0.88, 0.53], [1, 0]]
+  },
+  "soft_clip": {
+    "highlight_knee": 0.42,
+    "highlight_soft": 1.0,
+    "shadow_lift": 0.012,
+    "low_soft": 12.5,
+    "high_soft": 75
+  },
+  "variants": {
+    "ultramax": {
+      "rgb_mixer": {"blue": [-0.25, 0.29, 0.95]},
+      "chromatic_adaptation": {"enabled": false},
+      "toning": {"shadow": [-0.26, 0.03, 0.46], "log_ranges": [0.300, 0.55], "low_range": 0.13},
+      "lum_vs_sat": {"shadow_end": 0.32, "curve": [[0, 0], [0.35, 1], [0.615, 1], [0.877, 0.54], [1, 0]]}
+    },
+    "provia": {
+      "rgb_mixer": {"red": [1.20, -0.19, 0.00], "green": [0.14, 1.00, -0.14], "blue": [0.19, -0.09, 0.90]},
+      "chromatic_adaptation": {"target_k": 6200, "target_tint": 0.0, "note": "video làm lạnh nhưng không hiện số, 6200K là Claude đoán"},
+      "toning": {"enabled": false}
+    },
+    "superia": {
+      "rgb_mixer": {"red": [1.20, -0.19, 0.00], "green": [0.14, 1.00, -0.14], "blue": [0.19, -0.09, 0.90]},
+      "chromatic_adaptation": {"target_k": 5000, "target_tint": 0.0, "note": "video ấm nhẹ nhưng không hiện số, 5000K là Claude đoán"},
+      "toning": {"shadow": [0.05, -0.03, 0.11]}
+    },
+    "mono": {
+      "rgb_mixer": {"red": [0.21, 0.71, 0.07], "green": [0.21, 0.71, 0.07], "blue": [0.21, 0.71, 0.07]},
+      "chromatic_adaptation": {"enabled": false},
+      "toning": {"enabled": false},
+      "lum_vs_sat": {"enabled": false}
+    },
+    "sepia": {
+      "rgb_mixer": {"red": [0.21, 0.71, 0.07], "green": [0.21, 0.71, 0.07], "blue": [0.21, 0.71, 0.07]},
+      "chromatic_adaptation": {"enabled": false},
+      "toning": {"split_tone": false, "shadow": [0.0, 0.0, 0.0], "midtone": [0.01, 0.0, -0.01]},
+      "lum_vs_sat": {"enabled": false}
+    },
+    "vintage": {
+      "rgb_mixer": {"blue": [-0.19, 0.29, 0.90], "saturation": 0.8},
+      "chromatic_adaptation": {"target_k": 6200, "target_tint": 0.0, "note": "video làm lạnh nhưng không hiện số, 6200K là Claude đoán"},
+      "toning": {"shadow": [0.27, -0.13, 0.45], "highlight": [-0.35, 0.13, -0.25], "log_ranges": [0.333, 0.512], "high_range": 0.48},
+      "lum_vs_sat": {"shadow_end": 0.22, "highlight_floor": 0.65, "curve": [[0, 0], [0.25, 1], [0.616, 1], [0.827, 0.68], [1, 0]]},
+      "soft_clip": {"highlight_knee": 0.36, "shadow_lift": 0.035, "low_soft": 100, "high_soft": 50}
+    }
+  }
+}

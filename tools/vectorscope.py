@@ -12,6 +12,13 @@ Usage:
   PY tools/vectorscope.py frame.png [frame2.png ...] [--out dir] [--json out.json] [--brief]
 
 --brief prints one line per frame (light and midtone cast), to match many clips to a hero.
+
+Skin: pixels within SKIN_WINDOW degrees of the skin line (123°), with skin-like chroma and
+luma, report their mean hue, its offset from the line (+ toward yellow, - toward red/magenta),
+chroma and luma. Without boxes the mask also catches red/orange props and wood, so it is an
+estimate. --skin-boxes file.json gives face/skin boxes per frame as fractions of the frame:
+  {"C8072.png": [[x, y, w, h], ...]}
+and only pixels inside those boxes are measured.
 """
 import argparse
 import json
@@ -48,6 +55,9 @@ VECTORS = {name: target(c)[0] for name, c in [
     ("Red", (1, 0, 0)), ("Yellow", (1, 1, 0)), ("Green", (0, 1, 0)),
     ("Cyan", (0, 1, 1)), ("Blue", (0, 0, 1)), ("Magenta", (1, 0, 1))]}
 VECTORS["Skin"] = 123.0
+SKIN_WINDOW = 30.0
+SKIN_CHROMA = (0.02, 0.22)
+SKIN_LUMA = (0.12, 0.92)
 
 
 def nearest(a):
@@ -64,7 +74,33 @@ def load(path):
     if img.shape[1] > 960:
         h = round(img.shape[0] * 960 / img.shape[1])
         img = cv2.resize(img, (960, h), interpolation=cv2.INTER_AREA)
-    return img[..., 2::-1].astype(np.float64).reshape(-1, 3) / scale
+    return img[..., 2::-1].astype(np.float64) / scale  # H x W x 3
+
+
+def skin(img, boxes=None):
+    """Skin hue against the skin line. img is H x W x 3 Rec.709."""
+    h, w = img.shape[:2]
+    if boxes:
+        keep = np.zeros((h, w), bool)
+        for x, y0, bw, bh in boxes:
+            keep[int(y0 * h):int((y0 + bh) * h), int(x * w):int((x + bw) * w)] = True
+    else:
+        keep = np.ones((h, w), bool)
+    y, cb, cr = cbcr(img)
+    ch = np.hypot(cb, cr)
+    off = (angle(cb, cr) - VECTORS["Skin"] + 180) % 360 - 180
+    m = keep & (np.abs(off) <= SKIN_WINDOW) & (ch >= SKIN_CHROMA[0]) & (ch <= SKIN_CHROMA[1])         & (y >= SKIN_LUMA[0]) & (y <= SKIN_LUMA[1])
+    n = int(m.sum())
+    if n < 200:
+        return {"source": "boxes" if boxes else "estimate", "pixels": n}
+    a = float(angle(cb[m].mean(), cr[m].mean()))
+    o = (a - VECTORS["Skin"] + 180) % 360 - 180
+    return {"source": "boxes" if boxes else "estimate", "pixels": n,
+            "share": round(n / keep.sum() * 100, 1),
+            "angle": round(a, 1), "offset": round(o, 1),
+            "toward": "yellow" if o > 0 else "red/magenta",
+            "spread": round(float(np.percentile(np.abs(off[m] - o), 75)), 1),
+            "chroma": round(float(ch[m].mean()) * 100, 1), "luma": round(float(y[m].mean()), 3)}
 
 
 def readout(rgb):
@@ -136,22 +172,34 @@ def scope_panel(rgb, title):
     return img
 
 
+def skin_line(sk):
+    if "angle" not in sk:
+        return f"- ({sk['source']}, {sk['pixels']} px)"
+    tag = "" if sk["source"] == "boxes" else " est"
+    return (f"{sk['angle']}° {sk['offset']:+} {sk['toward']} spread {sk['spread']}, "
+            f"chroma {sk['chroma']} luma {sk['luma']}{tag}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("frames", nargs="+")
     ap.add_argument("--out", help="folder for <frame>_scope.png (default: next to the frame)")
     ap.add_argument("--json", help="write all readouts to this file")
     ap.add_argument("--brief", action="store_true", help="one line per frame")
+    ap.add_argument("--skin-boxes", help="json {frame name: [[x, y, w, h] fractions]} to measure skin only there")
     a = ap.parse_args()
+    boxes = json.loads(Path(a.skin_boxes).read_text(encoding="utf-8")) if a.skin_boxes else {}
 
     report = {}
     if a.brief:
         print("frame: luma p1 / p50 / p99, clipped% crushed%, mid cast angle strength x100 toward")
     for f in a.frames:
         f = Path(f)
-        rgb = load(f)
+        img = load(f)
+        rgb = img.reshape(-1, 3)
         y = rgb @ LUMA
         res = readout(rgb)
+        res["skin"] = skin(img, boxes.get(f.name))
         report[f.name] = res
 
         panels = [scope_panel(rgb, "all")]
@@ -166,11 +214,13 @@ def main():
         if a.brief:
             z = res["zones"].get("mid")
             cast = f"{z['cast_angle']:3}° {z['cast_strength']:5} {z['cast_toward']}" if z else "-"
-            print(f"{f.name}: {lt['p1']} / {lt['p50']} / {lt['p99']}, {lt['clip']}% {lt['crush']}%, {cast}")
+            print(f"{f.name}: {lt['p1']} / {lt['p50']} / {lt['p99']}, {lt['clip']}% {lt['crush']}%, {cast}, "
+                  f"skin {skin_line(res['skin'])}")
             continue
         print(f"{f.name}  (scope: {img_path})")
         print(f"  luma p1 {lt['p1']}  p50 {lt['p50']}  p99 {lt['p99']}  "
               f"clipped {lt['clip']}%  crushed {lt['crush']}%  (Rec.709 mid gray 0.435)")
+        print(f"  skin vs skin line 123°: {skin_line(res['skin'])}")
         print("  cast per zone: share%, angle, strength x100, toward")
         for n, z in res["zones"].items():
             print(f"    {n:9} {z['share']:5}%  {z['cast_angle']:3}°  {z['cast_strength']:5}  {z['cast_toward']}")

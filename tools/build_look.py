@@ -59,7 +59,34 @@ def rgb_mixer(u, p):
     out = u @ m.T
     if p.get("preserve_luminance", True):
         out += (luma(u) - luma(out))[..., None]
+    # A diagonal mixer s/s/s with Preserve Luminance and no Auto Normalize (a "De-Sat" node)
+    # equals saturation s around luma.
+    s = p.get("saturation", 1.0)
+    if s != 1.0:
+        y = luma(out)[..., None]
+        out = y + (out - y) * s
     return out
+
+
+def kelvin_xyz(kelvin, tint):
+    # Planckian white plus Duv. Tint -> Duv = -tint/3000 (positive = magenta) is a guess,
+    # not read from Resolve.
+    uv = colour.temperature.CCT_to_uv(np.array([kelvin, -tint / 3000.0]), method="Ohno 2013")
+    return colour.xy_to_XYZ(colour.UCS_uv_to_xy(uv))
+
+
+def ca_matrix(p):
+    """CAT02 from the source to the target illuminant, as a 3x3 on linear DWG."""
+    cat = colour.adaptation.matrix_chromatic_adaptation_VonKries(
+        kelvin_xyz(p["source_k"], p.get("source_tint", 0.0)),
+        kelvin_xyz(p["target_k"], p.get("target_tint", 0.0)), transform="CAT02")
+    return DWG.matrix_XYZ_to_RGB @ cat @ DWG.matrix_RGB_to_XYZ
+
+
+def chromatic_adaptation(u, p):
+    # Resolve FX Chromatic Adaptation: target below source warms, above cools.
+    lin = colour.models.oetf_inverse_DaVinciIntermediate(u) @ ca_matrix(p).T
+    return colour.models.oetf_DaVinciIntermediate(np.maximum(lin, 0))
 
 
 def toning(u, p):
@@ -95,8 +122,8 @@ def soft_clip(u, p):
     return u + (y2 - y)[..., None]
 
 
-STAGES = [("rgb_mixer", rgb_mixer), ("toning", toning),
-          ("lum_vs_sat", lum_vs_sat), ("soft_clip", soft_clip)]
+STAGES = [("rgb_mixer", rgb_mixer), ("chromatic_adaptation", chromatic_adaptation),
+          ("toning", toning), ("lum_vs_sat", lum_vs_sat), ("soft_clip", soft_clip)]
 
 
 def transform(x, params, only=None):
@@ -188,8 +215,8 @@ def main():
         return
 
     ramp = np.linspace(0, 1, 11)[:, None].repeat(3, 1)
-    # Toning tints grays on purpose, so check every other stage.
-    neutral = [n for n, _ in STAGES if n != "toning"]
+    # Toning and chromatic adaptation tint grays on purpose, so check every other stage.
+    neutral = [n for n, _ in STAGES if n not in ("toning", "chromatic_adaptation")]
     drift = np.abs(np.diff(transform(ramp, params, neutral), axis=1)).max()
     print(f"gray-ramp channel drift without toning {drift:.4f}")
     if drift > 0.02:
@@ -200,6 +227,16 @@ def main():
         cube = d / f"{stem}.cube"
         write_cube(cube, p, a.size, f'{params.get("title", d.name)} {stem}')
         print(cube)
+        ca = p.get("chromatic_adaptation")
+        if ca and ca.get("enabled", True):
+            # The node tree has no CA node; node 5 runs in Linear, so its slope carries
+            # the white point of the CAT (off-diagonal terms are dropped).
+            # Normalised so the largest channel is 1: a slope above 1 pushed R into the
+            # ceiling on bright skies (test_film_looks, Gold 1.105).
+            gains = ca_matrix(ca) @ np.ones(3)
+            gains = gains / gains.max()
+            print(f"  CA {ca['source_k']}K -> {ca['target_k']}K: node 5 slope x "
+                  + " ".join(f"{g:.3f}" for g in gains))
         for src in a.preview:
             out_dir.mkdir(parents=True, exist_ok=True)
             x = load_png(src)
