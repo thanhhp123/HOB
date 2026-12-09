@@ -1,0 +1,207 @@
+{
+  "slug": "nyc-diaries-christine-lee",
+  "name": "Editorial Travel Diary (Christine Le — NYC Diaries)",
+  "source": {
+    "url": "https://www.youtube.com/watch?v=ORLtpsQ10Do",
+    "title": "NYC DIARIES: the hottest restaurants & the best froyo in the city? 🛍️🍦",
+    "channel": "Christine Le",
+    "duration_s": 1988,
+    "resolution": "1920x1080",
+    "fps": 30,
+    "nle": "Final Cut Pro"
+  },
+  "structure": {
+    "format": "chronological_multi_day_diary",
+    "speech_ratio": 0.391,
+    "broll_ratio": 0.609,
+    "intro_duration_s": 22.1,
+    "intro_beats": [
+      { "start_s": 0.0, "end_s": 5.5, "role": "rapid_title_montage_with_depth_mask", "shot_dur_s": [0.8, 1.1] },
+      { "start_s": 5.5, "end_s": 12.0, "role": "week_preview_highlights", "shot_dur_s": [1.1, 1.3] },
+      { "start_s": 12.0, "end_s": 13.5, "role": "circular_iris_reveal_transition" },
+      { "start_s": 13.5, "end_s": 22.1, "role": "day1_micro_vignette", "shots": 4 },
+      { "start_s": 22.1, "end_s": 22.7, "role": "dip_to_black_into_day2" }
+    ],
+    "day_separator": {
+      "transition": "Dip to Black",
+      "dark_frames_at_30fps": 23,
+      "total_fade_duration_frames": 30,
+      "count_in_video": 14,
+      "day_label_position": "bottom_center"
+    },
+    "outro": {
+      "closing_moment": "candid_funny_micro_clip_hard_cut_to_black",
+      "black_card_duration_s": 6.7,
+      "endcard_duration_s": 15.0,
+      "endcard_layout": "split_vertical",
+      "endcard_photo_width_ratio": 0.392,
+      "endcard_bg_hex": "#D1C2B4",
+      "endcard_bg_rgb": [209, 194, 180]
+    }
+  },
+  "pacing": {
+    "intro_montage_shot_s": { "min": 0.8, "max": 1.2 },
+    "broll_shot_s": { "mean": 3.24, "median": 2.53, "p25": 2.13, "p75": 3.07 },
+    "talking_shot_s": { "mean": 6.75, "median": 3.73, "p25": 2.48, "p75": 6.82 },
+    "overall_cuts_per_min": 12.7,
+    "transition_ratio": {
+      "hard_cut_pct": 97,
+      "dip_to_black_pct": 3,
+      "creative_mask_wipe_count": 1,
+      "whip_pan_zoom_sfx_count": 0
+    }
+  },
+  "typography": {
+    "primary_font_reference": "Apple Garamond Light / ITC Garamond Light Condensed",
+    "vietnamese_resolve_alternatives": {
+      "best_installable_google_fonts": [
+        "Cormorant Garamond (scale X ~0.82)",
+        "Instrument Serif (display/en)",
+        "EB Garamond (scale X ~0.82)",
+        "Playfair Display"
+      ],
+      "already_installed_on_this_pc": [
+        "Times New Roman (Regular & Italic, scale X ~0.82-0.85)",
+        "Georgia (Regular & Italic, scale X ~0.82)"
+      ]
+    },
+    "shadow_rule": "none_or_ultra_soft_drop_shadow_no_stroke_no_box",
+    "tiers": {
+      "main_title": {
+        "style": "Regular",
+        "case": "Title Case",
+        "px_height_1080p": 177,
+        "pct_frame_height": 16.4,
+        "resolve_text_plus_size_est": 0.165,
+        "y_norm_top_down": 0.477,
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0],
+        "special": "depth_rotoscope_subject_in_front_of_text_across_fast_cuts"
+      },
+      "main_title_sub": {
+        "style": "Regular",
+        "case": "lowercase",
+        "px_height_1080p": 51,
+        "pct_frame_height": 4.7,
+        "resolve_text_plus_size_est": 0.048,
+        "y_norm_top_down": 0.596,
+        "alignment": "tucked_below_left_and_right_of_main_title",
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      },
+      "day_label": {
+        "style": "Italic",
+        "case": "UPPERCASE",
+        "px_height_1080p": 39,
+        "pct_frame_height": 3.6,
+        "resolve_text_plus_size_est": 0.036,
+        "y_norm_top_down": 0.877,
+        "duration_s": [3.0, 5.0],
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      },
+      "location_tag": {
+        "line1_name": {
+          "style": "Regular",
+          "case": "Title Case or UPPERCASE",
+          "px_height_1080p": 46,
+          "resolve_text_plus_size_est": 0.043,
+          "y_norm_top_down": 0.888
+        },
+        "line2_address": {
+          "style": "Italic",
+          "case": "Title Case",
+          "px_height_1080p": 33,
+          "resolve_text_plus_size_est": 0.031,
+          "y_norm_top_down": 0.930
+        },
+        "duration_s": [2.5, 4.0],
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      },
+      "diary_note_caption": {
+        "purpose": "editorial_silent_narration_or_context_over_broll",
+        "style": "Regular",
+        "case": "lowercase",
+        "px_height_1080p": 44,
+        "resolve_text_plus_size_est": 0.042,
+        "y_norm_top_down": 0.882,
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      },
+      "spoken_banter_subtitle": {
+        "purpose": "funny_aside_or_soft_spoken_dialogue_in_noisy_room",
+        "style": "Regular",
+        "case": "lowercase",
+        "px_height_1080p": 39,
+        "resolve_text_plus_size_est": 0.038,
+        "y_norm_top_down": 0.888,
+        "color_hex": "#FFF984",
+        "color_rgb01": [1.0, 0.976, 0.518],
+        "drop_shadow": "subtle_soft_black_40pct"
+      },
+      "food_callout": {
+        "purpose": "menu_item_label_placed_directly_next_to_dish_on_plate",
+        "style": "Regular",
+        "case": "lowercase",
+        "px_height_1080p": 34,
+        "resolve_text_plus_size_est": 0.032,
+        "position": "free_next_to_subject",
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      },
+      "outro_black_card": {
+        "style": "Regular",
+        "case": "lowercase",
+        "px_height_1080p": 55,
+        "resolve_text_plus_size_est": 0.048,
+        "y_norm_top_down": 0.50,
+        "color_hex": "#FFFFFF",
+        "color_rgb01": [1.0, 1.0, 1.0]
+      }
+    }
+  },
+  "color": {
+    "aesthetic": "Rich Warm-Editorial Digital (True Deep Blacks + Creamy Highlight Rolloff + Muted Greens/Blues + Golden Warm Accents)",
+    "light_targets_rec709": {
+      "black_floor_p0_5": [0.000, 0.017],
+      "midtone_p50_daylight_rich": [0.22, 0.38],
+      "midtone_p50_indoor_moody": [0.07, 0.23],
+      "highlight_p99_main_cam": [0.81, 0.90],
+      "clipped_pct_main_cam_max": 1.0
+    },
+    "color_hierarchy": {
+      "skin_offset_from_123deg": "+2 to +9 deg toward yellow (warm golden bronze)",
+      "skin_chroma_x100": [7.5, 11.6],
+      "green_chroma_x100": [3.4, 4.9],
+      "green_hue_direction": "shifted_slightly_warm_olive_and_desaturated",
+      "blue_cyan_chroma_x100": [3.8, 6.0],
+      "warm_accents_chroma_x100": [9.0, 22.0],
+      "highlight_desaturation_luma_085_100": [0.016, 0.066]
+    },
+    "toning": {
+      "daytime_mid_highlight_cast": "warm_golden_138_to_168_deg_strength_2_to_5",
+      "daytime_shadow_cast": "neutral_to_subtle_warm_130_to_156_deg",
+      "night_blue_hour_split": "cool_cyan_shadow_304_to_308_deg_vs_warm_tungsten_highlight_155_to_161_deg"
+    },
+    "texture": {
+      "grain": "none_or_invisible",
+      "halation": "none_in_post_rely_on_subtle_lens_or_1_8_promist_bloom"
+    },
+    "closest_saturn_color_style": "cinematic-4-level (variant: soft cho ban ngày, look cho cảnh tối/nến; tắt Film Grain)"
+  },
+  "audio": {
+    "integrated_lufs": -19.1,
+    "loudness_range_lu": 8.5,
+    "true_peak_dbfs": 0.0,
+    "speech_median_momentary_lufs": -18.0,
+    "broll_music_median_momentary_lufs": -21.6,
+    "speech_vs_music_gap_db": 3.6,
+    "music_genre": "Chill Neo-Soul / Lo-Fi Jazz-Funk / Rhodes & Warm Bass (~90-100 BPM)",
+    "rules": [
+      "Keep live ambient nat-sound underneath music on B-roll (-10 to -18 dB relative to music)",
+      "Zero whoosh/riser/camera-click SFX",
+      "Cut/fade music cleanly on Dip-to-Black into raw voice + ambient talking head (no background music during talking head)"
+    ]
+  }
+}
