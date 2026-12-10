@@ -17,6 +17,6 @@ Plan nêu: timeline cuối, nền tảng, tên file, Mark In/Out, kết quả ki
 7. `render.start` với `job_ids: [<job vừa tạo>]`, rồi đọc `get_job_status` cách vài chục giây. Giá trị trả về của `start` không đủ tin cậy. Thiếu `job_ids` hoặc truyền danh sách rỗng thì Resolve render lại mọi job trong hàng và ghi đè file cũ.
 8. `render.verify_output` với `job_id`, `expected_frames: <độ dài>`. Phải có `verified: true`, nhất là đúng số frame.
 9. `PY tools/qc_render.py <file> --width 1920 --height 1080 --fps 30 --seconds <độ dài> --frames-dir duAn/<tên>/qc`. Video cố ý không có tiếng thì thêm `--no-audio`, và nêu rõ trong plan.
-10. Xem các frame QC và mọi dòng `WARNING black`. Mục tiêu loudness cho web khoảng -14 LUFS, chênh nhiều thì báo editor.
+10. Soát frame QC bằng Orca. Mọi lệnh là `PY tools/orca.py --dir duAn/<tên> --kind qc ...`: `prepare` (đọc `qc/`, thêm `titles.json` nếu có), `start`, `wait` chạy nền, `review 1`, `accept 1`. Worker ghi `orca/qc_check.json`, mỗi frame một dòng lỗi thấy được (đen, chớp, viền đen, bố cục, mờ, vỡ hình, chữ bị cắt, sai chính tả, lệch màu). Claude mở những frame bị báo và mọi frame có dòng `WARNING black`. Orca không chạy được thì `fallback 1` và Claude xem từng frame. Mục tiêu loudness cho web khoảng -14 LUFS, chênh nhiều thì báo editor.
 
 Xong khi: `verify_output` đạt, `qc_render.py` báo PASS, frame QC đúng, editor duyệt. Báo đường dẫn file cuối và nhắc `/ket-thuc`.

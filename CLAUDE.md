@@ -10,7 +10,7 @@ Lệnh chính là `/edit`. Luồng 8 bước nằm trong `.claude/skills/edit/`.
 - Token mỗi lượt được hook ghi vào `duAn/<tên>/tokens.json`. Xem bằng `PY tools/tokens.py report`.
 - Dữ liệu dự án: `duAn/<tên>/`, bị xóa khi `/ket-thuc`. Video cuối: `xuat/<tên>/`, luôn giữ lại. Thư viện dùng chung: `library/music`, `library/sfx`, `library/looks`, `library/color-styles` (kiểu màu học từ video, tạo bằng `tools/learn_color.py`, `tools/build_look.py` (LUT) và `node tools/build_nodes.mjs` (cây node có tên), chọn ở bước 6). Split Tone và Color Slice chọn theo từng cảnh từ `tools/vectorscope.py`.
 - Timeline mọi dự án: 1920x1080, 30 fps.
-- Orca 1.4: worker `antigravity`, model `gemini-4-neon-high`. Giao việc, chờ, review, gửi phản biện, gộp bằng `PY tools/orca.py --dir duAn/<tên> <lệnh>`. Máy kiểm log cảnh: `tools/review_log.py`. Mẫu spec ở `.claude/skills/edit/orca/`. Orca làm, Claude review, sửa tối đa 2 vòng.
+- Orca 1.4: worker `antigravity`, model `gemini-4-neon-high`. Giao việc, chờ, review, gửi phản biện, gộp bằng `PY tools/orca.py --dir duAn/<tên> [--kind log|brief|frames|titles|qc] <lệnh>`. Máy kiểm: `tools/review_log.py` (log cảnh), `tools/review_orca.py` (các loại còn lại). `start` dừng khi hạn mức từ 80%, chỉ thêm `--force` khi editor đồng ý. Cuối dự án chạy `stats` và `cleanup`. Mẫu spec ở `.claude/skills/edit/orca/`. Orca làm, Claude review, sửa tối đa 2 vòng.
 
 ## Nguyên tắc
 - Quyết định sáng tạo thuộc về editor. Claude đề xuất, editor chốt.

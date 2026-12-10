@@ -16,7 +16,8 @@ Không chèn trực tiếp vào timeline đã dựng. Khóa V1 thì `insert_fusi
 5. `fusion_comp.safe_set_inputs` với `tool_name: "Template"`: `Font`, `Style`, `Size`, `Red1`, `Green1`, `Blue1`.
 6. Lấy `clip_id` của nest trong Media Pool. Nest có thể nằm trong thư mục `Archive` vì MCP tự lưu bản archive và đổi thư mục hiện tại của Media Pool sang đó. `timeline.set_current` về `<timeline>_titled`. Thêm V2 bằng `add_track` nếu chưa có.
 7. `media_pool.append_to_timeline` với `clip_id` của nest, `start_frame: 0`, `end_frame: <độ dài theo frame>`, `record_frame: <vị trí tương đối>`, `track_index: 2`, `media_type: 1`. Nest dài 150 frame nên `end_frame` tối đa 150.
-8. Kiểm tra V1 không đổi (số clip, độ dài timeline, không có khoảng trống). Render một frame có chữ để kiểm tra.
+8. Kiểm tra V1 không đổi (số clip, độ dài timeline, không có khoảng trống). Render một frame giữa mỗi title, lưu thành `duAn/<tên>/titles/frames/title_<i>.png`, với `i` là thứ tự của title trong `titles.json`, đếm từ 1.
+9. Soát chữ bằng Orca. Mọi lệnh là `PY tools/orca.py --dir duAn/<tên> --kind titles ...`: `prepare`, `start`, `wait` chạy nền, `review 1`, `accept 1`. Worker đọc lại chữ trên frame, soát chính tả, độ rõ và khung chữ, ghi `orca/titles_check.json`. Máy kiểm so chữ đọc được với `titles.json` và báo chữ ra ngoài vùng an toàn 5%. Claude mở những frame bị báo để xác nhận, rồi báo editor. Orca không chạy được thì `fallback 1` và Claude tự soát.
 
 ## Giới hạn
 - Title dài tối đa 5 giây vì nest dài 5 giây. Cần dài hơn thì nhờ editor kéo trong timeline nest.
@@ -25,6 +26,6 @@ Không chèn trực tiếp vào timeline đã dựng. Khóa V1 thì `insert_fusi
 - Animation phức tạp nên làm trong Fusion.
 
 ## Tôi tự làm
-Editor tự làm. Claude chỉ soát chính tả và kiểm tra vùng an toàn trên frame đã render.
+Editor tự làm. Claude ghi `titles.json` theo chữ editor đã đặt, rồi soát như bước 8 và 9 ở trên.
 
 Xong khi: editor duyệt frame có chữ.
