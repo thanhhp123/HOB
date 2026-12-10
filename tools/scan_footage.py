@@ -22,9 +22,24 @@ CUT_THRESHOLD = 40.0
 DARK, BRIGHT = 30, 225
 
 
+# ffmpeg 9.0.2 segfaults decoding ProRes HQ with -hwaccel auto, so every call retries
+# without it when the first attempt gives nothing.
+HWACCEL = (["-hwaccel", "auto"], [])
+
+
 def read_frames(path, rate):
+    for hw in HWACCEL:
+        frames = 0
+        for frame in decode_frames(path, rate, hw):
+            frames += 1
+            yield frame
+        if frames:
+            return
+
+
+def decode_frames(path, rate, hw):
     command = [
-        tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-hwaccel", "auto", "-i", str(path),
+        tool("ffmpeg"), "-hide_banner", "-loglevel", "error", *hw, "-i", str(path),
         "-vf", f"fps={rate},scale={WIDTH}:{HEIGHT},format=gray", "-f", "rawvideo", "-",
     ]
     process = subprocess.Popen(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
@@ -94,11 +109,14 @@ def contact_sheet(path, duration, cells, out):
     step = max(duration / cells, 0.5)
     count = min(cells, max(1, int(duration / step)))
     rows = max(1, -(-count // COLUMNS))
-    result = run([
-        tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", "-hwaccel", "auto", "-i", str(path),
-        "-vf", f"fps=1/{step},scale=320:-2,tile={COLUMNS}x{rows}:padding=4",
-        "-frames:v", "1", "-q:v", "4", str(out),
-    ], timeout=600)
+    for hw in HWACCEL:
+        result = run([
+            tool("ffmpeg"), "-hide_banner", "-loglevel", "error", "-y", *hw, "-i", str(path),
+            "-vf", f"fps=1/{step},scale=320:-2,tile={COLUMNS}x{rows}:padding=4",
+            "-frames:v", "1", "-update", "1", "-q:v", "4", str(out),
+        ], timeout=600)
+        if result.returncode == 0:
+            break
     if result.returncode != 0:
         raise SystemExit(f"Contact sheet failed for {path}: {result.stderr.strip()}")
     # The fps filter centres each output frame in its interval.

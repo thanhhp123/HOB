@@ -4,6 +4,7 @@
   review_orca.py frames <out.json> --frames <dir> [--scan scan.json]
   review_orca.py titles <out.json> --titles titles.json --frames <dir>
   review_orca.py qc     <out.json> --frames <dir> [--titles titles.json]
+  review_orca.py music  <out.json> --files <download dir>
   add --out issues.md to write the problems as the critique to send back
 
 Problems are mistakes in the worker's file: they are printed one per line, written to
@@ -25,6 +26,8 @@ VERDICT = {"yes", "no", "unsure"}
 SPELLING = {"ok", "error", "unsure"}
 QC_ISSUES = {"black", "flash", "letterbox", "framing", "soft", "artifact", "text_cut",
              "text_spelling", "color_shift", "other"}
+LICENSES = {"pixabay", "cc0", "cc-by", "youtube-audio-library", "other"}
+AUDIO = {".mp3", ".wav", ".m4a", ".flac", ".ogg", ".aac"}
 SAFE = 0.05  # title safe area: 5% in from every edge
 
 
@@ -203,18 +206,77 @@ def check_qc(args):
     return problems, findings
 
 
+def check_music(args):
+    data, problems = read_array(args.out, "object")
+    if data is None:
+        return problems, []
+    rows = data.get("candidates")
+    if not isinstance(rows, list) or not 4 <= len(rows) <= 6:
+        return problems + ["candidates phải là mảng 4 đến 6 bài"], []
+    files_dir = Path(args.files).resolve()
+    findings, urls, downloaded = [], set(), 0
+    for i, row in enumerate(rows, 1):
+        where = f"bài {i}"
+        if not isinstance(row, dict):
+            problems.append(f"{where}: phải là object")
+            continue
+        for key in ("title", "artist", "why", "section_hint"):
+            if not text(row.get(key)):
+                problems.append(f"{where}: thiếu {key}")
+        url = row.get("url")
+        if not (isinstance(url, str) and url.startswith(("http://", "https://"))):
+            problems.append(f"{where}: url phải là link http(s) tới trang bài nhạc")
+        elif url in urls:
+            problems.append(f"{where}: url xuất hiện nhiều lần")
+        else:
+            urls.add(url)
+        lic = row.get("license")
+        if lic not in LICENSES:
+            problems.append(f"{where}: license chỉ nhận {'|'.join(sorted(LICENSES))}")
+        if lic in ("cc-by", "other") and not text(row.get("attribution")):
+            problems.append(f"{where}: license {lic} cần attribution (dòng ghi công hoặc điều kiện)")
+        if lic == "other":
+            findings.append(f"{where} {row.get('title')!r}: giấy phép 'other', editor phải tự đọc "
+                            f"điều khoản: {row.get('attribution')}")
+        if lic == "cc-by":
+            findings.append(f"{where} {row.get('title')!r}: CC-BY, cần ghi công: {row.get('attribution')}")
+        dur = row.get("duration_s")
+        if not isinstance(dur, (int, float)) or isinstance(dur, bool) or dur <= 0:
+            problems.append(f"{where}: duration_s phải là số giây dương")
+        bpm = row.get("bpm")
+        if bpm is not None and (not isinstance(bpm, (int, float)) or isinstance(bpm, bool) or not 40 <= bpm <= 220):
+            problems.append(f"{where}: bpm phải là null hoặc số từ 40 đến 220")
+        file = row.get("file")
+        if file is None:
+            findings.append(f"{where} {row.get('title')!r}: chưa tải được, editor tải tay từ {url}")
+            continue
+        path = Path(file) if isinstance(file, str) else None
+        if path is None or not path.is_absolute() or path.resolve().parent != files_dir:
+            problems.append(f"{where}: file phải là null hoặc đường dẫn tuyệt đối nằm thẳng trong {files_dir}")
+        elif path.suffix.lower() not in AUDIO:
+            problems.append(f"{where}: file phải có đuôi {' '.join(sorted(AUDIO))}")
+        elif not path.exists() or path.stat().st_size < 100_000:
+            problems.append(f"{where}: file {path.name} không có hoặc nhỏ hơn 100 KB")
+        else:
+            downloaded += 1
+    if downloaded < 3:
+        findings.append(f"chỉ {downloaded} bài có file tải về, cần ít nhất 3 để đo")
+    return problems, findings
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("kind", choices=["brief", "frames", "titles", "qc"])
+    parser.add_argument("kind", choices=["brief", "frames", "titles", "qc", "music"])
     parser.add_argument("out")
     parser.add_argument("--scan")
     parser.add_argument("--clips")
     parser.add_argument("--frames")
     parser.add_argument("--titles")
+    parser.add_argument("--files")
     parser.add_argument("--out", dest="issues", help="write the problems here")
     args = parser.parse_args()
     need = {"brief": ("scan", "clips"), "frames": ("frames",), "titles": ("titles", "frames"),
-            "qc": ("frames",)}[args.kind]
+            "qc": ("frames",), "music": ("files",)}[args.kind]
     missing = [f"--{n}" for n in need if not getattr(args, n)]
     if missing:
         raise SystemExit(f"{args.kind} needs {' '.join(missing)}")
