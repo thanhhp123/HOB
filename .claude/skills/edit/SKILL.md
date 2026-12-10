@@ -55,7 +55,17 @@ Hook cũng tự hiện nhắc nhở cho editor ở cuối lượt, và tự nạ
 Hook Stop đếm token mỗi lượt vào `duAn/<tên>/tokens.json`, xếp theo bước đang chạy, và hiện một dòng "Token lượt này" cho editor. `state.py show` có tổng token sau mỗi bước. Bảng đầy đủ: `PY tools/tokens.py report`. Phiên bảo trì không thuộc dự án thì loại ra bằng `PY tools/tokens.py ignore <session_id>`.
 
 ## Làm cùng Orca
-Việc xem nhiều khung hình (hiện là log cảnh ở bước 3) giao cho worker Orca chạy Antigravity `gemini-4-neon-high`, qua `tools/orca.py`. Orca làm, Claude review bằng máy kiểm và xem mẫu, phản biện tối đa 2 vòng, sau đó Claude tự sửa. Quyết định sáng tạo vẫn thuộc editor: kết quả của Orca chỉ là đề xuất như của Claude.
+Việc xem nhiều khung hình giao cho worker Orca chạy Antigravity `gemini-4-neon-high`, qua `tools/orca.py --kind <loại>`:
+
+| Loại | Bước | Việc |
+|---|---|---|
+| `log` (mặc định) | 3 | log cảnh, chấm điểm, chọn đoạn |
+| `brief` | 3 | nháp brief khi editor chưa rõ nội dung |
+| `frames` | 6 | soát frame xuất ra có đúng clip |
+| `titles` | 7 | soát chữ trên frame đã render |
+| `qc` | 8 | soát frame QC của video cuối |
+
+Orca làm, Claude review bằng máy kiểm (`tools/review_log.py` cho log, `tools/review_orca.py` cho các loại còn lại) và xem mẫu, phản biện tối đa 2 vòng, sau đó Claude tự sửa. `start` dừng khi hạn mức Antigravity từ 80% trở lên: hỏi editor trước khi thêm `--force`. Quyết định sáng tạo vẫn thuộc editor: kết quả của Orca chỉ là đề xuất như của Claude.
 
 ## Giữ context gọn
 - Việc đọc nhiều ảnh giao cho Orca. Dự phòng là subagent `footage-scout`.

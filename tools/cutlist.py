@@ -2,6 +2,7 @@
 
   cutlist.py <shots.json> --cuts <cuts.json> --out <clip_infos.json>
   cutlist.py <shots.json> --fps 30 --out <clip_infos.json>
+  add --selects selects.json to warn about neighbours with the same shot size and angle
 
 shots.json: {"music": {"clip_id": "...", "source_fps": 24},
              "shots": [{"clip_id": "...", "name": "...", "in_seconds": 3.5, "out_seconds": 5.5,
@@ -82,12 +83,38 @@ def build(plan, cuts):
     return infos, total, moved
 
 
+def framing(shot, selects):
+    """shot_size and angle of the select this shot was cut from, or (None, None)."""
+    for sel in selects:
+        if sel.get("name") != shot.get("name") or sel.get("in_seconds") is None:
+            continue
+        if sel["in_seconds"] - 0.01 <= shot["in_seconds"] < sel["out_seconds"]:
+            return sel.get("shot_size"), sel.get("angle")
+    return None, None
+
+
+def framing_warnings(shots, selects):
+    found = [framing(shot, selects) for shot in shots]
+    lines = []
+    for index, (a, b) in enumerate(zip(found, found[1:])):
+        if not a[0] or a[0] != b[0]:
+            continue
+        same = f"cùng cỡ {a[0]}" + (f" và góc {a[1]}" if a[1] and a[1] == b[1] else "")
+        lines.append(f"WARNING cảnh {index + 1} và {index + 2} ({shots[index].get('name')}, "
+                     f"{shots[index + 1].get('name')}) {same}")
+    unknown = sum(1 for size, _ in found if not size)
+    if unknown:
+        lines.append(f"{unknown} cảnh không có shot_size trong selects.json, không kiểm được.")
+    return lines
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shots")
     parser.add_argument("--cuts")
     parser.add_argument("--fps", type=float)
     parser.add_argument("--out", required=True)
+    parser.add_argument("--selects")
     args = parser.parse_args()
 
     with open(args.shots, encoding="utf-8") as file:
@@ -104,6 +131,10 @@ def main():
     print(f"{len(plan['shots'])} shots, {total} frames at {cuts['fps']} fps: {args.out}")
     if moved:
         print(f"{moved} cuts moved by a frame: the clip's frame rate cannot reach that length.")
+    if args.selects:
+        with open(args.selects, encoding="utf-8") as file:
+            for line in framing_warnings(plan["shots"], json.load(file)):
+                print(line)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@ Plan nêu: thứ tự cảnh và lý do từng đoạn, kế hoạch SFX, transi
 
 ## Claude đề xuất: dựng hình
 1. Import `music.wav`. Lấy `clip_id` của nhạc và ghi vào `duAn/<tên>/shots.json` theo định dạng trong `tools/cutlist.py`. Timeline 30 fps nhưng footage có thể khác, nên mỗi cảnh phải có `source_seconds` và `source_fps`, là `duration` và `fps` trong `footage.json`. Dự án không có nhạc thì bỏ khóa `music`.
-2. Xếp cảnh từ `selects.json`. Cảnh năng lượng cao đặt vào đoạn nhạc `loud`. Tránh hai cảnh liền nhau cùng góc máy hoặc cùng nội dung. Ghi lý do cho từng đoạn.
-3. `PY tools/cutlist.py duAn/<tên>/shots.json --cuts duAn/<tên>/audio/cuts.json --out duAn/<tên>/clip_infos.json`. Không có nhạc thì thay `--cuts ...` bằng `--fps 30`. Dòng `cuts moved by a frame` nghĩa là fps của clip không đạt đúng độ dài đó, công cụ đã dời cut 1 frame để không hở.
+2. Xếp cảnh từ `selects.json`. Cảnh năng lượng cao đặt vào đoạn nhạc `loud`. Mỗi đoạn trong `selects.json` có `shot_size` và `angle` do Orca log. Xen kẽ cỡ cảnh (wide, medium, close, detail) và tránh hai cảnh liền nhau cùng cỡ, nhất là cùng cả cỡ lẫn góc, vì dễ thành jump cut. Tránh hai cảnh liền nhau cùng nội dung. Ghi lý do cho từng đoạn.
+3. `PY tools/cutlist.py duAn/<tên>/shots.json --cuts duAn/<tên>/audio/cuts.json --out duAn/<tên>/clip_infos.json --selects duAn/<tên>/selects.json`. Không có nhạc thì thay `--cuts ...` bằng `--fps 30`. Dòng `cuts moved by a frame` nghĩa là fps của clip không đạt đúng độ dài đó, công cụ đã dời cut 1 frame để không hở. Dòng `WARNING cảnh i và i+1 cùng cỡ` (đánh số từ 1, theo thứ tự trong shots.json) thì đổi thứ tự hoặc nêu lý do giữ trong plan. Đoạn do `footage-scout` chọn không có cỡ cảnh nên không kiểm được.
 4. Tạo timeline `<tên>_assemble_v1`, gọi `append_to_timeline` với `clip_infos` trong file.
 5. Kiểm tra `timeline.detect_gaps_overlaps` phải không có khoảng trống, và `end_frame - start_frame` của `timeline.get_current` phải bằng `total_frames` trong file. Lệnh gap không báo khi cảnh cuối hụt frame.
 

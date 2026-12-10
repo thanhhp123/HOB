@@ -52,7 +52,9 @@ Plan gồm:
 3. `project_settings.export_frame_as_still` ra `duAn/<tên>/color/frames/<clip>.png`.
 4. Đặt lại `perfProxyMediaMode` về `1`.
 
-Lệnh xuất frame tại playhead, và lấy từ proxy nếu proxy đang bật, dù PNG vẫn ra 1920x1080. Mở ảnh để chắc là đúng clip.
+Lệnh xuất frame tại playhead, và lấy từ proxy nếu proxy đang bật, dù PNG vẫn ra 1920x1080. Kiểm frame đúng clip trước khi đo:
+- Ít clip: Claude mở từng ảnh.
+- Nhiều clip: giao Orca. Mọi lệnh là `PY tools/orca.py --dir duAn/<tên> --kind frames ...`: `prepare` (mặc định đọc `color/frames`), `start`, `wait` chạy nền, `review 1`, `accept 1`. Worker so từng frame với mô tả trong `log.json` và ghi `orca/frames_check.json`. Claude chỉ mở những frame bị báo `no` hoặc `unsure`, xuất lại frame sai rồi mới đo. Orca không chạy được thì `fallback 1` và Claude mở từng ảnh.
 
 ### 1. Level 1: ánh sáng, cân bằng, khớp clip
 1. `add_version` tên `truoc_AI` trên mọi clip sẽ chỉnh.
