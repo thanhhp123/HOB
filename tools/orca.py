@@ -18,6 +18,7 @@ Kinds (default log):
   frames  stage 6, exported frames show the right clip     prepare [--frames-dir color/frames]
   titles  stage 7, spelling and safe area of the titles    prepare [--titles titles.json] [--frames-dir titles/frames]
   qc      stage 8, QC frames of the final render           prepare [--frames-dir qc]
+  music   stage 4, find licensed music that fits the brief  prepare [--notes f] [--length 15-20]
 
 D defaults to duAn/<current project>. State lives in a JSON file per kind (scan/orca.json for
 log, orca/<kind>.json for the rest) so the work survives /clear. Rounds and problem types
@@ -54,6 +55,8 @@ KINDS = {
                "out": "orca/titles_check.json", "title": "Soát chữ"},
     "qc": {"state": "orca/qc.json", "folder": "orca/qc", "spec": "qc-spec.md",
            "out": "orca/qc_check.json", "title": "Soát frame QC"},
+    "music": {"state": "orca/music.json", "folder": "orca/music", "spec": "music-spec.md",
+              "out": "orca/music_candidates.json", "title": "Tìm nhạc"},
 }
 # Problem types for orca_stats.json, matched against the checkers' lines in order.
 CATEGORIES = [
@@ -67,6 +70,8 @@ CATEGORIES = [
     ("đoạn quá ngắn", ("cần ít nhất",)),
     ("đoạn chồng nhau", ("chồng nhau",)),
     ("thiếu flag_note", ("flag_note",)),
+    ("giấy phép", ("license", "attribution")),
+    ("link/file nhạc", ("url", "file ")),
     ("score", ("score",)),
     ("tag", ("tag phải",)),
     ("cỡ cảnh/góc máy", ("shot_size", "angle")),
@@ -254,6 +259,14 @@ def prepare_one(base, args, kind):
         inputs = ["--titles", titles, "--frames", frames]
         spec = dict(titles=titles, frames=frames, count=count, files=", ".join(f.name for f in files))
         summary = f"{count} titles, {len(files)} frames."
+    elif kind == "music":
+        brief = base / "brief.md"
+        files = base / "orca" / "music_files"
+        files.mkdir(parents=True, exist_ok=True)
+        notes = Path(args.notes).read_text(encoding="utf-8").strip() if args.notes else "chưa có"
+        inputs = ["--files", files]
+        spec = dict(brief=brief, files=files, notes=notes, length=args.length)
+        summary = f"Music search, downloads go to {files}."
     else:  # qc
         frames = Path(args.frames_dir or base / "qc")
         files = images(frames, "*.jpg", "*.png")
@@ -681,6 +694,7 @@ def main():
     prepare.add_argument("--notes")
     prepare.add_argument("--frames-dir")
     prepare.add_argument("--titles")
+    prepare.add_argument("--length", default="15-20", help="music: target video length in seconds")
     start = sub.add_parser("start")
     start.add_argument("--max", type=int, default=3)
     start.add_argument("--force", action="store_true")
