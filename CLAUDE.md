@@ -10,6 +10,7 @@ Lệnh chính là `/edit`. Luồng 8 bước nằm trong `.claude/skills/edit/`.
 - Token mỗi lượt được hook ghi vào `duAn/<tên>/tokens.json`. Xem bằng `PY tools/tokens.py report`.
 - Dữ liệu dự án: `duAn/<tên>/`, bị xóa khi `/ket-thuc`. Video cuối: `xuat/<tên>/`, luôn giữ lại. Thư viện dùng chung: `library/music`, `library/sfx`, `library/looks`, `library/color-styles` (kiểu màu học từ video, tạo bằng `tools/learn_color.py`, `tools/build_look.py` (LUT) và `node tools/build_nodes.mjs` (cây node có tên), chọn ở bước 6). Split Tone và Color Slice chọn theo từng cảnh từ `tools/vectorscope.py`.
 - Timeline mọi dự án: 1920x1080, 30 fps.
+- Orca 1.4: worker `antigravity`, model `gemini-4-neon-high`. Giao việc, chờ, review, gửi phản biện, gộp bằng `PY tools/orca.py --dir duAn/<tên> <lệnh>`. Máy kiểm log cảnh: `tools/review_log.py`. Mẫu spec ở `.claude/skills/edit/orca/`. Orca làm, Claude review, sửa tối đa 2 vòng.
 
 ## Nguyên tắc
 - Quyết định sáng tạo thuộc về editor. Claude đề xuất, editor chốt.
@@ -42,3 +43,6 @@ Kiểm tra lại toàn bộ trên 21.1.1.10, các bẫy dưới vẫn còn.
 - `safe_apply_drx` bỏ qua cờ tắt node trong drx: mọi node đều chạy (đổi cờ, frame vẫn trùng md5). Sau khi áp, tắt từng node mà `build_nodes.mjs` in ở dòng cuối bằng `graph set_node_enabled` với `enabled: false, source: "item"`. Lệnh này có tác dụng nhưng tự archive timeline. API không đọc được trạng thái bật/tắt, nên kiểm tra bằng frame.
 - Lệnh báo thành công chưa chứng minh kết quả. Màu, title và render phải kiểm tra bằng khung hình đã render.
 - `media_analysis` mặc định ghi marker và metadata vào Resolve. Bước chọn cảnh dùng `tools/scan_footage.py`.
+- Worker Orca chạy với thư mục làm việc `C:\Users\drawt`, không phải repo. Spec chỉ dùng đường dẫn tuyệt đối.
+- `orca.cmd` từ chối gửi nội dung tin nhắn. `tools/orca.py` gọi thẳng `orca.exe` trong `AppData\Local\Programs\orca\resources\bin`.
+- Claude trong VSCode không tự nhận tin của worker. Chạy `orca.py wait` ở chế độ nền, harness báo khi worker gửi `worker_done`. Không chờ bằng vòng lặp.

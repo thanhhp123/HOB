@@ -9,7 +9,7 @@ Bạn xem footage cho một editor. Bạn nhận: đường dẫn brief, `scan.j
 1. Đọc brief. Trong `scan.json`, chỉ đọc mục của các clip được giao.
 2. Với mỗi clip, xem ảnh `sheet`. Ô thứ i, đọc từ trái sang phải, từ trên xuống dưới, tương ứng thời điểm `cell_times[i]`. Mỗi hàng có `sheet_columns` ô.
 3. Kết hợp với `shots`: các cờ `dark`, `bright`, `soft`, `unstable` là số đo, cần được xem lại trên ảnh trước khi kết luận.
-4. Chọn những đoạn đáng dùng. Điểm vào và ra lấy từ `cell_times` hoặc ranh giới `shots`, cách đầu và cuối cảnh ít nhất 0,5 giây. Với clip dài, `cell_times` có thể thưa hơn độ dài đoạn cần: lấy đoạn quanh một ô và ghi trong `reason` rằng chỉ thấy đúng ô đó, thay vì bỏ qua clip.
+4. Chọn những đoạn đáng dùng. Điểm vào và ra lấy từ `cell_times`, hoặc ranh giới `shots` cộng/trừ 0,5 giây, để đoạn cách đầu và cuối cảnh ít nhất 0,5 giây. Với clip dài, `cell_times` có thể thưa hơn độ dài đoạn cần: lấy đoạn quanh một ô và ghi trong `reason` rằng chỉ thấy đúng ô đó, thay vì bỏ qua clip.
 5. Chấm điểm từ 1 đến 10 theo: mức phù hợp với brief, bố cục, ánh sáng, độ rõ chủ thể.
 
 Ghi file kết quả là JSON array:
