@@ -54,8 +54,11 @@ Hook cũng tự hiện nhắc nhở cho editor ở cuối lượt, và tự nạ
 ## Đo token
 Hook Stop đếm token mỗi lượt vào `duAn/<tên>/tokens.json`, xếp theo bước đang chạy, và hiện một dòng "Token lượt này" cho editor. `state.py show` có tổng token sau mỗi bước. Bảng đầy đủ: `PY tools/tokens.py report`. Phiên bảo trì không thuộc dự án thì loại ra bằng `PY tools/tokens.py ignore <session_id>`.
 
+## Làm cùng Orca
+Việc xem nhiều khung hình (hiện là log cảnh ở bước 3) giao cho worker Orca chạy Antigravity `gemini-4-neon-high`, qua `tools/orca.py`. Orca làm, Claude review bằng máy kiểm và xem mẫu, phản biện tối đa 2 vòng, sau đó Claude tự sửa. Quyết định sáng tạo vẫn thuộc editor: kết quả của Orca chỉ là đề xuất như của Claude.
+
 ## Giữ context gọn
-- Việc đọc nhiều ảnh giao cho subagent `footage-scout`.
+- Việc đọc nhiều ảnh giao cho Orca. Dự phòng là subagent `footage-scout`.
 - Không in lại JSON lớn. Ghi ra file trong `duAn/<tên>/` và chỉ tóm tắt.
 
 ## Kết thúc dự án
